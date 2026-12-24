@@ -2599,7 +2599,7 @@
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
   const validId = v => /^[A-Za-z0-9_-]{11}$/.test(v);
-  let peer = null, role = 'solo', hostConn = null, roomCode = '', myVote = null, tally = { a: [], b: [] };
+  let peer = null, role = 'solo', hostConn = null, roomCode = '', myVote = null, tally = { a: [], b: [] }, total = 0, people = 1;
   const conns = new Set(), votes = new Map();
   const curKey = () => matchKey(state.activeRound, state.activeMatch);
 
@@ -2642,7 +2642,7 @@
   };
 
   /* Sincronização: o host manda o estado, os convidados mandam o voto */
-  const snapshot = () => ({ t: 'state', s: { order: state.order, winners: state.winners, ytIds: state.ytIds, activeRound: state.activeRound, activeMatch: state.activeMatch }, tally });
+  const snapshot = () => ({ t: 'state', s: { order: state.order, winners: state.winners, ytIds: state.ytIds, activeRound: state.activeRound, activeMatch: state.activeMatch }, total: tally.a.length + tally.b.length, people: conns.size + 1 });
   function count(){
     tally = { a: [], b: [] };
     votes.forEach(v => { if (v.key === curKey()) tally[v.side ? 'b' : 'a'].push(v.name); });
@@ -2653,10 +2653,10 @@
   }
   function renderRoom(){
     if (role === 'solo') return;
-    const fmt = l => l.length + (l.length ? ' (' + l.join(', ') + ')' : '');
     const p = getMatchParticipants(state.activeRound, state.activeMatch);
     const name = i => { const id = i ? p.bId : p.aId; return id ? SONG_MAP[id].title : 'A definir'; };
-    $('room-tally').textContent = name(0) + ': ' + fmt(tally.a) + '  |  ' + name(1) + ': ' + fmt(tally.b);
+    if (role === 'host') { total = tally.a.length + tally.b.length; people = conns.size + 1; }
+    $('room-tally').textContent = 'Voto secreto. Já votaram: ' + total + ' de ' + people;
     $('room-tie-a').textContent = 'Desempatar: ' + name(0); $('room-tie-b').textContent = 'Desempatar: ' + name(1);
     ['a', 'b'].forEach((s, i) => {
       const b = $('btn-win-' + s), mine = myVote && myVote.key === curKey() && myVote.side === i;
@@ -2725,7 +2725,7 @@
       hostConn.on('data', m => {
         if (!m || m.t !== 'state') return;
         m.s.ytIds = Object.fromEntries(Object.entries(m.s.ytIds).filter(([, v]) => validId(v)));
-        Object.assign(state, m.s); tally = m.tally; renderAll();
+        Object.assign(state, m.s); total = m.total; people = m.people; renderAll();
       });
       hostConn.on('close', () => status('O host saiu. Recarregue a página para entrar de novo.'));
     });
