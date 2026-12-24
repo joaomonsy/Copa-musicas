@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="neon_noir">
+  <title>Copa do Mundo Musical 2026 — Chaveamento 256 Músicas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100;200;300;400;500;600;700;800&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: hierarchy by lightness, darkest at the base */
+      --background: #0a0a12;
+      --surface-container-low: #111118;
+      --surface-container: #141422;
+      --surface-container-high: #1e1e30;
+
+      /* Text */
+      --on-surface: #e8e0f0;
+      --on-surface-variant: #a098b0;
+
+      /* Lines */
+      --outline: #5a5068;
+      --outline-variant: #302840;
+
+      /* Neon accents */
+      --primary: #ff2d78;
+      --on-primary: #1a0010;
+      --primary-container: #b3004e;
+      --on-primary-container: #ffe0ec;
+      --secondary: #00ffcc;
+      --tertiary: #ffe04a;
+      --error: #ff4444;
+      --on-error: #1a0000;
+
+      /* Data series */
+      --data-1: #ff2d78;
+      --data-2: #00ffcc;
+      --data-3: #ffe04a;
+      --data-4: #b388ff;
+      --data-context: #6e6680;
+
+      /* Fonts */
+      --font-headline: 'Sora', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Space Mono', monospace;
+
+      /* Shape: barely softened, like machined panels */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --glow-text: 0 0 8px currentColor;
+      --glow-primary: 0 0 16px color-mix(in srgb, var(--primary) 40%, transparent);
+      --glow-secondary: 0 0 16px color-mix(in srgb, var(--secondary) 35%, transparent);
+      --glow-tertiary: 0 0 16px color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --neon-border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      --neon-border-lit: 1px solid color-mix(in srgb, var(--primary) 50%, transparent);
+      --neon-border-cyan: 1px solid color-mix(in srgb, var(--secondary) 30%, transparent);
+      --neon-border-cyan-lit: 1px solid color-mix(in srgb, var(--secondary) 55%, transparent);
+      --neon-border-gold: 1px solid color-mix(in srgb, var(--tertiary) 45%, transparent);
+      --neon-inset: inset 0 0 12px color-mix(in srgb, var(--primary) 10%, transparent);
+      --neon-inset-cyan: inset 0 0 12px color-mix(in srgb, var(--secondary) 10%, transparent);
+      --glow-line: drop-shadow(0 0 4px currentColor);
+      --scanlines: repeating-linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--on-surface) 3%, transparent) 3px 4px);
+
+      /* Shared tokens */
+      --positive: #00e699;
+      --warning: #ffe04a;
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image: var(--scanlines);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1280px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & HUD */
+    .hero-header {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .hero-title-wrap {
+      max-width: 68ch;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--on-surface);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-pink {
+      color: var(--primary);
+      border: var(--neon-border-lit);
+    }
+    .btn-pink:hover:not(:disabled) {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      text-shadow: var(--glow-text);
+    }
+    .btn-pink.is-selected {
+      background: color-mix(in srgb, var(--primary) 18%, var(--surface-container));
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      color: var(--on-primary-container);
+    }
+
+    .btn-cyan {
+      color: var(--secondary);
+      border: var(--neon-border-cyan-lit);
+    }
+    .btn-cyan:hover:not(:disabled) {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      text-shadow: var(--glow-text);
+    }
+    .btn-cyan.is-selected {
+      background: color-mix(in srgb, var(--secondary) 16%, var(--surface-container));
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      color: var(--on-surface);
+    }
+
+    .btn-gold {
+      color: var(--tertiary);
+      border: var(--neon-border-gold);
+    }
+    .btn-gold:hover:not(:disabled) {
+      border-color: var(--tertiary);
+      box-shadow: var(--glow-tertiary);
+    }
+
+    .btn-danger {
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+    .btn-danger:hover:not(:disabled) {
+      border-color: var(--error);
+      background: color-mix(in srgb, var(--error) 12%, var(--surface-container));
+    }
+
+    /* HUD Key Figures */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .hud-tile {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .hud-tile.is-pink {
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+    }
+    .hud-tile.is-cyan {
+      border: var(--neon-border-cyan);
+      box-shadow: var(--neon-inset-cyan);
+    }
+    .hud-tile.is-gold {
+      border: var(--neon-border-gold);
+    }
+    .hud-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .hud-value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .hud-value.neon-pink { color: var(--primary); text-shadow: var(--glow-text); }
+    .hud-value.neon-cyan { color: var(--secondary); text-shadow: var(--glow-text); }
+    .hud-value.neon-gold { color: var(--tertiary); text-shadow: var(--glow-text); }
+    .hud-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Champion Banner */
+    .champion-banner {
+      display: none;
+      background: var(--surface-container);
+      border: var(--neon-border-gold);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      gap: var(--space-md);
+      box-shadow: var(--glow-tertiary);
+    }
+    .champion-banner.is-visible {
+      display: grid;
+    }
+    .champion-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .champion-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      color: var(--tertiary);
+      text-shadow: var(--glow-text);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .podium-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* View & Phase Navigation */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .view-tabs, .round-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+    .tab-btn.is-active {
+      color: var(--primary);
+      text-shadow: var(--glow-text);
+      border-bottom: 2px solid var(--primary);
+      background: var(--surface-container-low);
+    }
+    .round-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .round-btn:hover {
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .round-btn.is-active {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      box-shadow: var(--neon-inset-cyan);
+    }
+    .round-btn.is-complete::after {
+      content: ' ✓';
+      color: var(--positive);
+    }
+
+    /* Main Arena Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .neon-panel {
+      background: var(--surface-container);
+      border: var(--neon-border);
+      box-shadow: var(--neon-inset);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .neon-panel.is-cyan {
+      border-color: color-mix(in srgb, var(--secondary) 30%, transparent);
+      box-shadow: var(--neon-inset-cyan);
+    }
+
+    /* Duel Arena */
+    .arena-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .arena-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      background: transparent;
+    }
+    .badge-pink { border-color: var(--primary); color: var(--primary); }
+    .badge-cyan { border-color: var(--secondary); color: var(--secondary); }
+    .badge-gold { border-color: var(--tertiary); color: var(--tertiary); }
+    .badge-positive { border-color: var(--positive); color: var(--positive); }
+
+    .arena-nav-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .arena-panel-wrap {
+      container-type: inline-size;
+    }
+
+    .duel-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    @container (max-width: 640px) {
+      .duel-stage {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .vs-divider {
+        justify-self: center;
+      }
+    }
+    @media (max-width: 760px) {
+      .duel-stage {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .vs-divider {
+        justify-self: center;
+      }
+    }
+
+    .vs-divider {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      color: var(--tertiary);
+      text-shadow: var(--glow-text);
+    }
+
+    .track-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .track-card.side-a {
+      border-color: color-mix(in srgb, var(--secondary) 35%, transparent);
+    }
+    .track-card.side-b {
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .track-card.is-winner.side-a {
+      border-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+      background: color-mix(in srgb, var(--secondary) 8%, var(--surface-container-low));
+    }
+    .track-card.is-winner.side-b {
+      border-color: var(--primary);
+      box-shadow: var(--glow-primary);
+      background: color-mix(in srgb, var(--primary) 8%, var(--surface-container-low));
+    }
+    .track-card.is-loser {
+      opacity: 0.62;
+    }
+
+    .track-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .track-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface);
+    }
+    .track-artist {
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .track-empty {
+      padding: var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    /* YouTube input block */
+    .yt-field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .yt-input-row {
+      display: flex;
+      gap: var(--space-xs);
+      align-items: end;
+    }
+    .input-neon {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .input-neon:focus {
+      outline: none;
+      border-bottom-color: var(--secondary);
+      box-shadow: var(--glow-secondary);
+    }
+    .yt-status-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      min-height: 1.2em;
+    }
+    .yt-status-line.is-ok { color: var(--positive); }
+    .yt-status-line.is-err { color: var(--error); }
+
+    .track-actions {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .track-sub-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+
+    /* Embedded YouTube Player / Media Deck */
+    .player-deck {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .deck-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .deck-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .deck-screen {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .deck-screen {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .deck-stage-info {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .deck-track-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+    }
+    .deck-yt-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .equalizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 28px;
+      padding: var(--space-xs) 0;
+    }
+    .eq-bar {
+      width: 4px;
+      height: 6px;
+      background: var(--outline);
+      border-radius: 1px;
+      transition: height var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .equalizer.is-playing .eq-bar {
+      background: var(--secondary);
+      animation: eqDance 0.7s ease-in-out infinite alternate;
+    }
+    .equalizer.is-playing .eq-bar:nth-child(2n) { animation-delay: 0.15s; background: var(--primary); }
+    .equalizer.is-playing .eq-bar:nth-child(3n) { animation-delay: 0.3s; }
+    .equalizer.is-playing .eq-bar:nth-child(4n) { animation-delay: 0.45s; }
+    @keyframes eqDance {
+      0% { height: 5px; }
+      100% { height: 26px; }
+    }
+
+    .timer-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-xs);
+    }
+    @media (max-width: 720px) {
+      .timer-box { align-items: flex-start; }
+    }
+    .timer-readout {
+      font-family: var(--font-label);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--secondary);
+      text-shadow: var(--glow-text);
+    }
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .sandbox-note {
+      margin: 0;
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+      border-left: 2px solid var(--outline);
+      padding-left: var(--space-sm);
+    }
+
+    /* Auto-advance bar */
+    .arena-footer {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .checkbox-row {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Duel Queue Sidebar */
+    .queue-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .queue-controls {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .queue-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .queue-list {
+      display: grid;
+      gap: var(--space-xs);
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: var(--space-xs);
+    }
+    .queue-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: 0.2rem;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .queue-item:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .queue-item.is-active {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      border-left: 3px solid var(--primary);
+    }
+    .queue-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .queue-item-tracks {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .winner-mark {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* Bracket Explorer View */
+    .bracket-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .bracket-region-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .bracket-scroll {
+      overflow-x: auto;
+      padding-bottom: var(--space-md);
+    }
+    .bracket-columns {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(220px, 1fr);
+      gap: var(--space-md);
+      min-width: 900px;
+    }
+    .bracket-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .bracket-col-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .bracket-matches {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+    .bracket-match-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.8125rem;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .bracket-match-btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+    .bracket-slot {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bracket-slot.is-win {
+      color: var(--secondary);
+      font-weight: 700;
+      background: color-mix(in srgb, var(--secondary) 10%, transparent);
+    }
+    .bracket-slot-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Catalog View */
+    .catalog-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .catalog-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .catalog-card.is-alive {
+      border-left: 3px solid var(--secondary);
+    }
+    .catalog-card.is-eliminated {
+      opacity: 0.65;
+    }
+    .catalog-card.is-champ {
+      border-color: var(--tertiary);
+      box-shadow: var(--glow-tertiary);
+    }
+
+    .toast-bar {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      max-width: 380px;
+      background: var(--surface-container-high);
+      border: var(--neon-border-cyan-lit);
+      box-shadow: var(--glow-secondary);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+      z-index: 50;
+    }
+    .toast-bar.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .is-hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .neon-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<style>.yt-box{aspect-ratio:16/9;display:grid;place-items:center;background:#000;margin-bottom:12px}.yt-box iframe{width:100%;height:100%;border:0}
+.room-row{display:flex;flex-wrap:wrap;gap:8px}.room-row .input-neon{width:auto}.room-row[hidden],.btn[hidden]{display:none}
+.is-guest .hero-actions,.is-guest .view-tabs,.is-guest .round-tabs,.is-guest .queue-panel,.is-guest .arena-footer,.is-guest [id^=controls-] input,.is-guest [id^=controls-] .btn:not([id^=btn-win-]),.is-guest [onclick^=stepDuel],.is-guest [onclick^=jumpTo]{display:none!important}</style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER & HUD -->
+    <header class="hero-header">
+      <div class="hero-top">
+        <div class="hero-title-wrap">
+          <p class="kicker">EDIÇÃO 2026 • MATA-MATA 1×1 • 256 FAIXAS</p>
+          <h1>Copa do Mundo Musical 2026</h1>
+          <p class="hero-sub">
+            Chaveamento eliminatório completo com 256 músicas entre os maiores sucessos do Brasil e do mundo em 2026. Uso pessoal do organizador: ouça com seus amigos, vincule vídeos do YouTube e escolha diretamente a vencedora de cada duelo até a Grande Final.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-cyan" id="btn-export" onclick="exportTournament()">
+            Exportar Resumo
+          </button>
+          <button type="button" class="btn btn-gold" id="btn-shuffle" onclick="shuffleBracket(this)">
+            Embaralhar Chaves
+          </button>
+          <button type="button" class="btn btn-danger" id="btn-reset" onclick="resetTournament(this)">
+            Resetar Copa
+          </button>
+        </div>
+      </div>
+
+      <div class="hud-grid">
+        <div class="hud-tile is-cyan">
+          <span class="hud-label">Progresso do Torneio</span>
+          <span class="hud-value neon-cyan" id="hud-progress-val">0 / 255</span>
+          <span class="hud-caption" id="hud-progress-pct">0% dos duelos decididos</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="hud-progress-bar"></div>
+          </div>
+        </div>
+        <div class="hud-tile is-pink">
+          <span class="hud-label">Fase Visualizada</span>
+          <span class="hud-value neon-pink" id="hud-round-val">1ª Fase</span>
+          <span class="hud-caption" id="hud-round-caption">256 músicas → 128 duelos</span>
+        </div>
+        <div class="hud-tile">
+          <span class="hud-label">Vivas na Disputa</span>
+          <span class="hud-value" id="hud-alive-val">256</span>
+          <span class="hud-caption" id="hud-yt-linked">0 com vídeo YouTube vinculado</span>
+        </div>
+        <div class="hud-tile is-gold">
+          <span class="hud-label">Campeã 2026</span>
+          <span class="hud-value neon-gold" id="hud-champ-val">A definir</span>
+          <span class="hud-caption" id="hud-champ-artist">Decida os 255 confrontos</span>
+        </div>
+      </div>
+
+      <!-- CHAMPION PODIUM (visible when Final is decided) -->
+      <section class="champion-banner" id="champion-banner" aria-live="polite">
+        <div class="champion-head">
+          <div>
+            <p class="kicker">GRANDE CAMPEÃ DA COPA MUSICAL 2026</p>
+            <h2 class="champion-title" id="champ-banner-title">—</h2>
+            <p class="hero-sub" id="champ-banner-sub">—</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="btn-copy-champ" onclick="copyTrackSearchById(state.winners['r7-m0'])">
+            Copiar Busca da Campeã
+          </button>
+        </div>
+        <div class="podium-grid" id="podium-grid"></div>
+      </section>
+    </header>
+
+    <!-- VIEW & PHASE NAVIGATION -->
+    <nav class="nav-bar" aria-label="Navegação do torneio">
+      <div class="view-tabs" role="tablist">
+        <button type="button" class="tab-btn is-active" id="tab-arena" onclick="setViewMode('arena')">
+          Arena de Duelos
+        </button>
+        <button type="button" class="tab-btn" id="tab-bracket" onclick="setViewMode('bracket')">
+          Chaveamento Completo
+        </button>
+        <button type="button" class="tab-btn" id="tab-catalog" onclick="setViewMode('catalog')">
+          Catálogo 256 Músicas
+        </button>
+      </div>
+      <div class="round-tabs" id="round-tabs"></div>
+    </nav>
+
+    <!-- VIEW 1: ARENA + PHASE QUEUE -->
+    <main id="view-arena" class="workspace-grid">
+      <!-- LEFT: ACTIVE DUEL ARENA -->
+      <section class="neon-panel arena-panel-wrap" aria-label="Arena do Duelo Atual">
+        <div class="arena-head">
+          <div class="arena-meta">
+            <span class="badge badge-pink" id="arena-round-badge">1ª FASE</span>
+            <span class="badge badge-cyan" id="arena-match-badge">DUELO 01 / 128</span>
+            <span class="badge" id="arena-status-badge">PENDENTE</span>
+          </div>
+          <div class="arena-nav-btns">
+            <button type="button" class="btn" id="btn-prev-duel" onclick="stepDuel(-1)">← Anterior</button>
+            <button type="button" class="btn btn-cyan" id="btn-next-pending" onclick="jumpToNextPending()">Próximo Pendente →</button>
+            <button type="button" class="btn" id="btn-next-duel" onclick="stepDuel(1)">Próximo →</button>
+          </div>
+        </div>
+
+        <!-- 1v1 DUEL CARDS -->
+        <div class="duel-stage">
+          <!-- TRACK A (CYAN) -->
+          <article class="track-card side-a" id="card-a">
+            <div>
+              <div class="track-tags">
+                <span class="badge badge-cyan" id="seed-a">#001 • BRASIL</span>
+                <span class="badge" id="genre-a">GÊNERO</span>
+              </div>
+              <h2 class="track-title" id="title-a">—</h2>
+              <p class="track-artist" id="artist-a">—</p>
+            </div>
+
+            <div id="controls-a">
+              <div class="yt-field-group">
+                <label class="field-label" for="yt-input-a">Link ou ID do YouTube (Faixa 1)</label>
+                <div class="yt-input-row">
+                  <input type="text" class="input-neon" id="yt-input-a" placeholder="Cole link do YouTube ou ID (11 caracteres)" oninput="handleYoutubeInput(0, this.value)">
+                  <button type="button" class="btn" onclick="clearYoutubeId(0)" title="Limpar ID">Limpar</button>
+                </div>
+                <div class="yt-status-line" id="yt-status-a">Nenhum vídeo vinculado</div>
+              </div>
+
+              <div class="track-actions">
+                <button type="button" class="btn btn-cyan" id="btn-win-a" onclick="selectWinner(0)">
+                  Escolher Faixa 1 como Vencedora
+                </button>
+                <div class="track-sub-actions">
+                  <button type="button" class="btn" id="btn-load-a" onclick="loadDeckSide(0)">
+                    Carregar no Player
+                  </button>
+                  <button type="button" class="btn btn-cyan" id="btn-yt-a" onclick="openTrackSearch(0)">
+                    Abrir Busca no YouTube
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="vs-divider" aria-hidden="true">VS</div>
+
+          <!-- TRACK B (PINK) -->
+          <article class="track-card side-b" id="card-b">
+            <div>
+              <div class="track-tags">
+                <span class="badge badge-pink" id="seed-b">#002 • GLOBAL</span>
+                <span class="badge" id="genre-b">GÊNERO</span>
+              </div>
+              <h2 class="track-title" id="title-b">—</h2>
+              <p class="track-artist" id="artist-b">—</p>
+            </div>
+
+            <div id="controls-b">
+              <div class="yt-field-group">
+                <label class="field-label" for="yt-input-b">Link ou ID do YouTube (Faixa 2)</label>
+                <div class="yt-input-row">
+                  <input type="text" class="input-neon" id="yt-input-b" placeholder="Cole link do YouTube ou ID (11 caracteres)" oninput="handleYoutubeInput(1, this.value)">
+                  <button type="button" class="btn" onclick="clearYoutubeId(1)" title="Limpar ID">Limpar</button>
+                </div>
+                <div class="yt-status-line" id="yt-status-b">Nenhum vídeo vinculado</div>
+              </div>
+
+              <div class="track-actions">
+                <button type="button" class="btn btn-pink" id="btn-win-b" onclick="selectWinner(1)">
+                  Escolher Faixa 2 como Vencedora
+                </button>
+                <div class="track-sub-actions">
+                  <button type="button" class="btn" id="btn-load-b" onclick="loadDeckSide(1)">
+                    Carregar no Player
+                  </button>
+                  <button type="button" class="btn btn-pink" id="btn-yt-b" onclick="openTrackSearch(1)">
+                    Abrir Busca no YouTube
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- EMBEDDED PLAYER / MEDIA DECK -->
+        <div class="player-deck" aria-label="Player do YouTube Embutido">
+          <div class="deck-header">
+            <span class="kicker" style="margin:0;">PLAYER DO YOUTUBE EMBUTIDO &amp; DECK DE AUDIÇÃO</span>
+            <div class="deck-switch">
+              <button type="button" class="btn btn-cyan" id="deck-btn-0" onclick="loadDeckSide(0)">Ouvir Faixa 1</button>
+              <button type="button" class="btn btn-pink" id="deck-btn-1" onclick="loadDeckSide(1)">Ouvir Faixa 2</button>
+            </div>
+          </div>
+
+          <div class="deck-screen">
+            <div class="deck-stage-info">
+              <span class="hud-label" id="deck-side-label">FAIXA 1 SELECIONADA</span>
+              <h3 class="deck-track-name" id="deck-track-title">—</h3>
+              <span class="hud-caption" id="deck-track-artist">—</span>
+              <div class="equalizer" id="deck-equalizer" aria-hidden="true">
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              </div>
+              <div class="deck-yt-box">
+                <span class="badge badge-gold" id="deck-yt-badge">SEM VÍDEO VINCULADO</span>
+                <button type="button" class="btn btn-cyan" id="deck-copy-btn" onclick="copyDeckTarget()">
+                  Copiar Busca / Vídeo p/ YouTube
+                </button>
+              </div>
+            </div>
+
+            <div class="timer-box">
+              <span class="hud-label">CRONÔMETRO DO DUELO (1 MIN)</span>
+              <span class="timer-readout" id="timer-readout">01:00</span>
+              <div class="timer-controls">
+                <button type="button" class="btn btn-cyan" id="btn-timer-toggle" onclick="toggleTimer()">Iniciar 1:00</button>
+                <button type="button" class="btn" onclick="resetTimer()">Zerar</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="sandbox-note">
+            Nota do ambiente: este visualizador isolado bloqueia reprodução incorporada externa e abertura direta de novas abas para youtube.com. Cole o link ou ID do YouTube acima para salvar na faixa e clique em “Abrir Busca no YouTube” ou “Copiar Busca / Vídeo p/ YouTube” para copiar instantaneamente o termo de busca (ou link curto youtu.be) e abrir no navegador ou TV.
+          </p>
+        </div>
+
+        <div class="arena-footer">
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-auto-advance" checked onchange="toggleAutoAdvance(this.checked)">
+            Avançar automaticamente para o próximo duelo pendente após escolher vencedora
+          </label>
+          <button type="button" class="btn" id="btn-clear-winner" onclick="clearCurrentWinner()">
+            Limpar Escolha deste Duelo
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT: PHASE QUEUE -->
+      <aside class="neon-panel is-cyan queue-panel" aria-label="Lista de Duelos da Fase">
+        <div class="queue-controls">
+          <div>
+            <span class="hud-label">FILA DA FASE ATUAL</span>
+            <h2 style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); font-size: var(--headline-size);" id="queue-title">1ª Fase (128 duelos)</h2>
+          </div>
+
+          <div>
+            <label class="field-label" for="queue-search">Filtrar duelo por música ou artista</label>
+            <input type="text" class="input-neon" id="queue-search" placeholder="Ex: Anitta, Drake, Shakira..." oninput="renderQueue()">
+          </div>
+
+          <div class="queue-filter-row">
+            <button type="button" class="round-btn is-active" id="qfilter-all" onclick="setQueueFilter('all')">Todos</button>
+            <button type="button" class="round-btn" id="qfilter-pending" onclick="setQueueFilter('pending')">Pendentes</button>
+            <button type="button" class="round-btn" id="qfilter-done" onclick="setQueueFilter('done')">Decididos</button>
+          </div>
+        </div>
+
+        <div class="queue-list" id="queue-list"></div>
+      </aside>
+    </main>
+
+    <!-- VIEW 2: FULL BRACKET -->
+    <section id="view-bracket" class="neon-panel bracket-panel is-hidden" aria-label="Chaveamento Completo">
+      <div class="arena-head" style="margin-bottom:0;">
+        <div>
+          <span class="hud-label">CHAVEAMENTO MATA-MATA 256 → 1</span>
+          <h2 style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline); font-size: var(--headline-size);">
+            Mapa Completo da Copa Musical 2026
+          </h2>
+        </div>
+        <div class="bracket-region-tabs">
+          <button type="button" class="round-btn is-active" id="breg-0" onclick="setBracketRegion(0)">Chave A (1–32)</button>
+          <button type="button" class="round-btn" id="breg-1" onclick="setBracketRegion(1)">Chave B (33–64)</button>
+          <button type="button" class="round-btn" id="breg-2" onclick="setBracketRegion(2)">Chave C (65–96)</button>
+          <button type="button" class="round-btn" id="breg-3" onclick="setBracketRegion(3)">Chave D (97–128)</button>
+          <button type="button" class="round-btn" id="breg-4" onclick="setBracketRegion(4)">Fase Final (Oitavas → Final)</button>
+        </div>
+      </div>
+      <p class="hero-sub">Clique em qualquer confronto abaixo para abrir o duelo diretamente na Arena e escolher a vencedora.</p>
+      <div class="bracket-scroll">
+        <div class="bracket-columns" id="bracket-columns"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 256 SONGS CATALOG -->
+    <section id="view-catalog" class="neon-panel is-cyan is-hidden" aria-label="Catálogo das 256 Músicas">
+      <div class="catalog-controls">
+        <div>
+          <label class="field-label" for="cat-search">Buscar nas 256 faixas</label>
+          <input type="text" class="input-neon" id="cat-search" placeholder="Nome da música, artista ou gênero..." oninput="renderCatalog()">
+        </div>
+        <div>
+          <label class="field-label" for="cat-origin">Origem</label>
+          <select class="input-neon" id="cat-origin" onchange="renderCatalog()">
+            <option value="all">Todas (Brasil + Global)</option>
+            <option value="Brasil">Somente Brasil</option>
+            <option value="Global">Somente Global</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="cat-status">Status na Copa</label>
+          <select class="input-neon" id="cat-status" onchange="renderCatalog()">
+            <option value="all">Todas (256)</option>
+            <option value="alive">Ainda na disputa</option>
+            <option value="eliminated">Eliminadas</option>
+            <option value="linked">Com YouTube vinculado</option>
+          </select>
+        </div>
+      </div>
+      <div class="catalog-grid" id="catalog-grid"></div>
+    </section>
+  </div>
+
+  <div class="toast-bar" id="toast-bar" role="status" aria-live="polite"></div>
+
+  <api-shim></api-shim>
+  <script>
+    const ROUNDS = [
+      { idx: 0, name: `1ª Fase`, short: `256 → 128`, matches: 128 },
+      { idx: 1, name: `2ª Fase`, short: `128 → 64`, matches: 64 },
+      { idx: 2, name: `32-avos`, short: `64 → 32`, matches: 32 },
+      { idx: 3, name: `16-avos`, short: `32 → 16`, matches: 16 },
+      { idx: 4, name: `Oitavas`, short: `16 → 8`, matches: 8 },
+      { idx: 5, name: `Quartas`, short: `8 → 4`, matches: 4 },
+      { idx: 6, name: `Semifinais`, short: `4 → 2`, matches: 2 },
+      { idx: 7, name: `Grande Final`, short: `2 → 1`, matches: 1 }
+    ];
+
+    const SONGS = [
+      { id: 1, title: "Eu Te Seguro (Ao Vivo)", artist: "Panda, MJ Records", genre: "Nacional", origin: "Brasil" },
+      { id: 2, title: "Jetski", artist: "Pedro Sampaio, MC Meno K, Melody", genre: "Nacional", origin: "Brasil" },
+      { id: 3, title: "Posso Até Não Te Dar Flores", artist: "DJ Japa NK, MC Meno K, MC Ryan SP, MC Jacaré", genre: "Nacional", origin: "Brasil" },
+      { id: 4, title: "P do Pecado (Ao Vivo)", artist: "Grupo Menos É Mais, Simone Mendes", genre: "Nacional", origin: "Brasil" },
+      { id: 5, title: "Diário de Um Cafajeste", artist: "DJ Oreia, MC Lele JP, MC Meno K, MC Ryan SP", genre: "Nacional", origin: "Brasil" },
+      { id: 6, title: "Reliquia do 2T", artist: "DJ Gu, MC Vine7, MC Tuto, MC Joãozinho VT", genre: "Nacional", origin: "Brasil" },
+      { id: 7, title: "Eu Me Apaixonei", artist: "Vitinho Imperador", genre: "Nacional", origin: "Brasil" },
+      { id: 8, title: "Amo Minha Favela", artist: "MC Meno K, DJ Japa NK", genre: "Nacional", origin: "Brasil" },
+      { id: 9, title: "Pela Última Vez (Ao Vivo)", artist: "Grupo Menos É Mais, Nattan", genre: "Nacional", origin: "Brasil" },
+      { id: 10, title: "Tubarões (Ao Vivo)", artist: "Diego & Victor Hugo", genre: "Nacional", origin: "Brasil" },
+      { id: 11, title: "Me Postou no Daily, Festa do Big G", artist: "MC GP, MC Lele JP, DJ Davi Dogdog, DJ Andrabeat", genre: "Nacional", origin: "Brasil" },
+      { id: 12, title: "Set do Japa NK 2.0", artist: "DJ Japa NK, MC Ryan SP, MC Meno K, MC IG", genre: "Nacional", origin: "Brasil" },
+      { id: 13, title: "Sequência Feiticeira", artist: "Pedro Sampaio, MC GW, MC Jhey, MC Rodrigo do CN", genre: "Nacional", origin: "Brasil" },
+      { id: 14, title: "Carnívoro", artist: "MC Jacaré, MC Negão Original, MC Lele JP, DJ Japa NK", genre: "Nacional", origin: "Brasil" },
+      { id: 15, title: "Deixa Eu (Ao Vivo)", artist: "Murilo Huff", genre: "Nacional", origin: "Brasil" },
+      { id: 16, title: "Gauchinha", artist: "DJ Japa NK, MC Meno K, MC Ryan SP, MC Brinquedo", genre: "Nacional", origin: "Brasil" },
+      { id: 17, title: "Apaga Apaga Apaga (Ao Vivo)", artist: "Danilo & Davi", genre: "Nacional", origin: "Brasil" },
+      { id: 18, title: "Baqueado (Ao Vivo)", artist: "Panda, Ícaro & Gilmar", genre: "Nacional", origin: "Brasil" },
+      { id: 19, title: "Vai Tomando Pock Pock", artist: "MC Lele JP, MC Leozinho ZS, MC GH Original", genre: "Nacional", origin: "Brasil" },
+      { id: 20, title: "Ignora (Ao Vivo)", artist: "Felipe & Rodrigo", genre: "Nacional", origin: "Brasil" },
+      { id: 21, title: "Famoso Ímã / O Poderoso Chatão", artist: "MC Lele JP, MC Poze do Rodo, MC Leozinho ZS", genre: "Nacional", origin: "Brasil" },
+      { id: 22, title: "Bebe, Beija e Trai (Ao Vivo)", artist: "Mayke & Rodrigo, Panda", genre: "Nacional", origin: "Brasil" },
+      { id: 23, title: "Quem É Esse? (Ao Vivo)", artist: "Julliany Souza", genre: "Nacional", origin: "Brasil" },
+      { id: 24, title: "Calcinha de Renda (Ao Vivo)", artist: "Panda, Gusttavo Lima", genre: "Nacional", origin: "Brasil" },
+      { id: 25, title: "Saudade do Carai", artist: "Mari Fernandez, Grelo, Natanzinho Lima", genre: "Nacional", origin: "Brasil" },
+      { id: 26, title: "Ilusão de Ótica (Ao Vivo)", artist: "Matheus & Kauan, Ana Castela", genre: "Nacional", origin: "Brasil" },
+      { id: 27, title: "Desliza (Ólhinho no Corpinho)", artist: "Léo Santana, Melody", genre: "Nacional", origin: "Brasil" },
+      { id: 28, title: "Peão Todo Tatuado", artist: "Jeninho, Mariana Fagundes", genre: "Nacional", origin: "Brasil" },
+      { id: 29, title: "Bebe e Vem Me Procurar / Quem Ama Sente Saudade (Ao Vivo)", artist: "Turma do Pagode, Grupo Menos É Mais", genre: "Nacional", origin: "Brasil" },
+      { id: 30, title: "Ama Um Maloqueiro", artist: "Rafa & Junior, Hugo & Guilherme, DJ Ari SL", genre: "Nacional", origin: "Brasil" },
+      { id: 31, title: "Pega a Maldade da Bandida", artist: "DJ Luan Gomes, MC WS da Leste, Delleon", genre: "Nacional", origin: "Brasil" },
+      { id: 32, title: "Saudade Estranha (Ao Vivo)", artist: "Murilo Huff", genre: "Nacional", origin: "Brasil" },
+      { id: 33, title: "Toma Gostosona", artist: "MC Lele JP, DJ Guh Mix", genre: "Nacional", origin: "Brasil" },
+      { id: 34, title: "Talvez Você Precise de Mim", artist: "Veigh, Supernova Ent", genre: "Nacional", origin: "Brasil" },
+      { id: 35, title: "Não Mexe nas Minhas Gavetas (Ao Vivo)", artist: "Danilo & Davi", genre: "Nacional", origin: "Brasil" },
+      { id: 36, title: "Cheiro de Culpado (Ao Vivo)", artist: "Júnior & Cézar", genre: "Nacional", origin: "Brasil" },
+      { id: 37, title: "Famosinha", artist: "DJ Caio Vieira, MC Meno K, MC Rodrigo do CN", genre: "Nacional", origin: "Brasil" },
+      { id: 38, title: "P.I.T.T.Y. (Parecendo Uma Cafetina)", artist: "NandaTsunami, Stick, BVGA Beatz", genre: "Nacional", origin: "Brasil" },
+      { id: 39, title: "Sonho de Amor (Ao Vivo)", artist: "Natanzinho Lima", genre: "Nacional", origin: "Brasil" },
+      { id: 40, title: "Gostosin", artist: "Anitta, Felipe Amorim, Hitmaker", genre: "Nacional", origin: "Brasil" },
+      { id: 41, title: "Vagabundo", artist: "Gusttavo Lima, Luis Fonsi", genre: "Nacional", origin: "Brasil" },
+      { id: 42, title: "Cadeira Cativa (Ao Vivo)", artist: "Zé Neto & Cristiano", genre: "Nacional", origin: "Brasil" },
+      { id: 43, title: "Bala Alojada", artist: "Gusttavo Lima", genre: "Nacional", origin: "Brasil" },
+      { id: 44, title: "Direitos Iguais", artist: "Simone Mendes", genre: "Nacional", origin: "Brasil" },
+      { id: 45, title: "Posto de Gasolina (Remix)", artist: "Rick Rastro, João Gustavo & Murilo, Guedes", genre: "Nacional", origin: "Brasil" },
+      { id: 46, title: "Irmão da Lua, Amigo das Estrelas", artist: "Zezé di Camargo", genre: "Nacional", origin: "Brasil" },
+      { id: 47, title: "Displicente (Ao Vivo)", artist: "Wesley Safadão, Rey Vaqueiro", genre: "Nacional", origin: "Brasil" },
+      { id: 48, title: "Desgraça", artist: "Anitta", genre: "Nacional", origin: "Brasil" },
+      { id: 49, title: "Nasci Pra Ser", artist: "AJULIACOSTA, Maffalda", genre: "Nacional", origin: "Brasil" },
+      { id: 50, title: "Vença", artist: "Borges, Emicida, Ajaxx", genre: "Nacional", origin: "Brasil" },
+      { id: 51, title: "BLUNT DE GOIABA", artist: "Brandão85", genre: "Nacional", origin: "Brasil" },
+      { id: 52, title: "Eu Não Sou Terapia (Ao Vivo)", artist: "Danilo & Davi", genre: "Nacional", origin: "Brasil" },
+      { id: 53, title: "Finado Neguim memo?", artist: "Emicida, Amaro Freitas", genre: "Nacional", origin: "Brasil" },
+      { id: 54, title: "Amanheceu", artist: "Eric Land, Rey Vaqueiro", genre: "Nacional", origin: "Brasil" },
+      { id: 55, title: "Esquina", artist: "Felipe & Rodrigo", genre: "Nacional", origin: "Brasil" },
+      { id: 56, title: "Arrependidaço (Onde Você Anda)", artist: "Ferrugem", genre: "Nacional", origin: "Brasil" },
+      { id: 57, title: "Meu Pai Paga Minha Faculdade (Ao Vivo)", artist: "Filho do Piseiro", genre: "Nacional", origin: "Brasil" },
+      { id: 58, title: "Alguém Melhor", artist: "Joyce Alane, Agnes Nunes", genre: "Nacional", origin: "Brasil" },
+      { id: 59, title: "Pra Você Lembrar de Mim (Ao Vivo)", artist: "Lauana Prado, Murilo Huff", genre: "Nacional", origin: "Brasil" },
+      { id: 60, title: "Traição de Amante", artist: "Luan Estilizado, Tarcísio do Acordeon, Iguinho e Lulinha", genre: "Nacional", origin: "Brasil" },
+      { id: 61, title: "Manga Rosa", artist: "MC Hariel, DJ Glenner", genre: "Nacional", origin: "Brasil" },
+      { id: 62, title: "Mulher Adulta Faz Assim", artist: "MC Luanna, Mello Santana", genre: "Nacional", origin: "Brasil" },
+      { id: 63, title: "uma noite só", artist: "Os Garotin, Arthur Verocai", genre: "Nacional", origin: "Brasil" },
+      { id: 64, title: "Vou Investir em Você", artist: "Puterrier, MC Carol, LB Único", genre: "Nacional", origin: "Brasil" },
+      { id: 65, title: "Oh Vida (Ao Vivo)", artist: "Raí Saia Rodada, Natanzinho Lima", genre: "Nacional", origin: "Brasil" },
+      { id: 66, title: "SYRINX", artist: "Skrillex, RHR, Me Jesmay, Lucas Swatch", genre: "Nacional", origin: "Brasil" },
+      { id: 67, title: "MANDAQUI MANDELA", artist: "SPVIC, Rincon Sapiência, WaraBeats", genre: "Nacional", origin: "Brasil" },
+      { id: 68, title: "Tu Vai Ver (Ao Vivo)", artist: "Thiago Freitas", genre: "Nacional", origin: "Brasil" },
+      { id: 69, title: "Bankok", artist: "Vitinho RB, MC Hariel", genre: "Nacional", origin: "Brasil" },
+      { id: 70, title: "Pós (Ao Vivo)", artist: "Felipe & Rodrigo", genre: "Nacional", origin: "Brasil" },
+      { id: 71, title: "Mega Hair (Ao Vivo)", artist: "Netto Brito, Luan Pereira", genre: "Nacional", origin: "Brasil" },
+      { id: 72, title: "Puxa o Lança", artist: "MC Jvila, Kayblack, Veigh, Vulgo FK", genre: "Nacional", origin: "Brasil" },
+      { id: 73, title: "Foragido da Fiel", artist: "MC Meno K, MC Ryan SP, MC GP, DJ Davi Dogdog", genre: "Nacional", origin: "Brasil" },
+      { id: 74, title: "Flash (Ao Vivo)", artist: "Hugo & Guilherme", genre: "Nacional", origin: "Brasil" },
+      { id: 75, title: "Não Namora (Ao Vivo)", artist: "Clayton & Romário, Zé Neto & Cristiano", genre: "Nacional", origin: "Brasil" },
+      { id: 76, title: "Contagem Regressiva 2", artist: "MC IG, MC Ryan SP, Menó Prodígio, MC Meno K", genre: "Nacional", origin: "Brasil" },
+      { id: 77, title: "SET DO JAPA NK 3.0", artist: "DJ Japa NK, MC Ryan SP, MC Meno K", genre: "Nacional", origin: "Brasil" },
+      { id: 78, title: "Aproveita Que Eu Tô Brigado (Ao Vivo)", artist: "Nattan, Zé Vaqueiro", genre: "Nacional", origin: "Brasil" },
+      { id: 79, title: "Flash (Minha Mente)", artist: "Hugo & Guilherme, Zé Vaqueiro", genre: "Nacional", origin: "Brasil" },
+      { id: 80, title: "Favelinha", artist: "Eric Land, MC Meno K", genre: "Nacional", origin: "Brasil" },
+      { id: 81, title: "Buggy", artist: "Felipe Amorim, Tília", genre: "Nacional", origin: "Brasil" },
+      { id: 82, title: "Faz Parte de Mim", artist: "DJ Oreia, MC Tuto", genre: "Nacional", origin: "Brasil" },
+      { id: 83, title: "Retrovisor (Ao Vivo)", artist: "Gusttavo Lima", genre: "Nacional", origin: "Brasil" },
+      { id: 84, title: "Saudade de Quem Eu Sou (Ao Vivo)", artist: "Henrique & Juliano", genre: "Nacional", origin: "Brasil" },
+      { id: 85, title: "Seja Ex (Ao Vivo)", artist: "Henrique & Juliano", genre: "Nacional", origin: "Brasil" },
+      { id: 86, title: "Última Saudade (Ao Vivo)", artist: "Henrique & Juliano", genre: "Nacional", origin: "Brasil" },
+      { id: 87, title: "Oi, Tudo Bem? (Ao Vivo)", artist: "Zé Neto & Cristiano", genre: "Nacional", origin: "Brasil" },
+      { id: 88, title: "Plano C (Ao Vivo)", artist: "Zé Neto & Cristiano", genre: "Nacional", origin: "Brasil" },
+      { id: 89, title: "Quase Todo Dia (Ao Vivo)", artist: "Zé Neto & Cristiano", genre: "Nacional", origin: "Brasil" },
+      { id: 90, title: "Me Ama Ou Me Larga (Ao Vivo)", artist: "Simone Mendes", genre: "Nacional", origin: "Brasil" },
+      { id: 91, title: "Saudade Proibida (Ao Vivo)", artist: "Simone Mendes", genre: "Nacional", origin: "Brasil" },
+      { id: 92, title: "Dona (Ao Vivo)", artist: "Luan Santana, Léo Foguete", genre: "Nacional", origin: "Brasil" },
+      { id: 93, title: "OLHO MARROM (Ao Vivo)", artist: "Luan Santana", genre: "Nacional", origin: "Brasil" },
+      { id: 94, title: "Olha Onde Eu Tô", artist: "Ana Castela", genre: "Nacional", origin: "Brasil" },
+      { id: 95, title: "Sua Boca Mente", artist: "Zé Felipe, Ana Castela", genre: "Nacional", origin: "Brasil" },
+      { id: 96, title: "Opa Cadê Eu (Ao Vivo)", artist: "Clayton & Romário", genre: "Nacional", origin: "Brasil" },
+      { id: 97, title: "Se Eu Te Perdoar (Ao Vivo)", artist: "Clayton & Romário, Zé Felipe", genre: "Nacional", origin: "Brasil" },
+      { id: 98, title: "Saudade Burra (Ao Vivo)", artist: "Lauana Prado, Simone Mendes", genre: "Nacional", origin: "Brasil" },
+      { id: 99, title: "Vazou Na Braquiara (Ao Vivo)", artist: "Hugo & Guilherme", genre: "Nacional", origin: "Brasil" },
+      { id: 100, title: "Beijei a Cura (Ao Vivo)", artist: "Diego & Victor Hugo", genre: "Nacional", origin: "Brasil" },
+      { id: 101, title: "Vai Cair Água (Ao Vivo)", artist: "Diego & Arnaldo, Zé Neto & Cristiano", genre: "Nacional", origin: "Brasil" },
+      { id: 102, title: "Eu Duvido (Ao Vivo)", artist: "Guilherme & Benuto, Panda", genre: "Nacional", origin: "Brasil" },
+      { id: 103, title: "Só Com Ela (Ao Vivo)", artist: "Murilo Huff, Matheus Fernandes", genre: "Nacional", origin: "Brasil" },
+      { id: 104, title: "Role Perfeito (Ao Vivo)", artist: "Kaique & Felipe, CountryBeat", genre: "Nacional", origin: "Brasil" },
+      { id: 105, title: "Mente Sã (Ao Vivo)", artist: "Kaique & Felipe, Luan Santana", genre: "Nacional", origin: "Brasil" },
+      { id: 106, title: "Vai Lá (Ao Vivo)", artist: "Maiara & Maraisa", genre: "Nacional", origin: "Brasil" },
+      { id: 107, title: "Telefone Sem Fio (Ao Vivo)", artist: "Mari Fernandez", genre: "Nacional", origin: "Brasil" },
+      { id: 108, title: "Me Fala Qual Necessidade (Ao Vivo)", artist: "Henry Freitas", genre: "Nacional", origin: "Brasil" },
+      { id: 109, title: "Não Mereço Ser Amante (Ao Vivo)", artist: "Sorriso Maroto, Ludmilla, Kamisa 10", genre: "Nacional", origin: "Brasil" },
+      { id: 110, title: "Perdas e Danos (Ao Vivo)", artist: "Sorriso Maroto, Ferrugem, Grupo Benzadeus", genre: "Nacional", origin: "Brasil" },
+      { id: 111, title: "Jogadora Cara (Ao Vivo)", artist: "Di Propósito, Grupo Benzadeus", genre: "Nacional", origin: "Brasil" },
+      { id: 112, title: "Fechadão Com o Amor", artist: "Mumuzinho", genre: "Nacional", origin: "Brasil" },
+      { id: 113, title: "Charme", artist: "Liniker", genre: "Nacional", origin: "Brasil" },
+      { id: 114, title: "Catedral", artist: "Jão", genre: "Nacional", origin: "Brasil" },
+      { id: 115, title: "Aurora", artist: "Jão", genre: "Nacional", origin: "Brasil" },
+      { id: 116, title: "OKÊ", artist: "Anitta, Brô MC's, Katú Mirim", genre: "Nacional", origin: "Brasil" },
+      { id: 117, title: "Pra Não Esquecer De Mim", artist: "Aaron Modesto, MC Magal, MC Meno K, DJ Glenner", genre: "Nacional", origin: "Brasil" },
+      { id: 118, title: "4M na Pista", artist: "MC IG, MC Ryan SP, MC PH", genre: "Nacional", origin: "Brasil" },
+      { id: 119, title: "Novo Balanço (2026 Session)", artist: "Veigh", genre: "Nacional", origin: "Brasil" },
+      { id: 120, title: "Coração Partido (Corazón Partío) (Ao Vivo)", artist: "Grupo Menos É Mais", genre: "Nacional", origin: "Brasil" },
+      { id: 121, title: "Lapada Dela (Ao Vivo)", artist: "Grupo Menos É Mais, Matheus Fernandes", genre: "Nacional", origin: "Brasil" },
+      { id: 122, title: "Melhor Que Muita Gente (O Copo Não Mente)", artist: "Israel & Rodolffo", genre: "Nacional", origin: "Brasil" },
+      { id: 123, title: "Dois Enganados", artist: "Murilo Huff, Marília Mendonça", genre: "Nacional", origin: "Brasil" },
+      { id: 124, title: "12 Horas / Pra Você Acreditar (Ao Vivo)", artist: "Panda, Humberto & Ronaldo, Ícaro & Gilmar", genre: "Nacional", origin: "Brasil" },
+      { id: 125, title: "Ainda Tem Amor (Ao Vivo)", artist: "Fabinho", genre: "Nacional", origin: "Brasil" },
+      { id: 126, title: "Mancada (Ao Vivo)", artist: "Simone Morena, Toque Dez", genre: "Nacional", origin: "Brasil" },
+      { id: 127, title: "Postinho de Gasolina", artist: "Grelo, João Gustavo e Murilo", genre: "Nacional", origin: "Brasil" },
+      { id: 128, title: "Calma Aí Campeão (Ao Vivo)", artist: "Clayton & Romário", genre: "Nacional", origin: "Brasil" },
+      { id: 129, title: "Saveiro Rebaixada", artist: "Bruno & Denner, Day e Lara, DJ Ari SL", genre: "Nacional", origin: "Brasil" },
+      { id: 130, title: "Monopólio", artist: "Danzo, Labbel Rec, Yuri Redicopa, Galdino, Honaiser", genre: "Nacional", origin: "Brasil" },
+      { id: 131, title: "Sem Você", artist: "DZ021, Link do Zap, NIKITO Labrae", genre: "Nacional", origin: "Brasil" },
+      { id: 132, title: "Matuto", artist: "Kako, DJ JR No Beat, Pêpa Beatmaker", genre: "Nacional", origin: "Brasil" },
+      { id: 133, title: "ZIGUIRIGUIDUM FUNKHALL", artist: "LAI$ROSA, Cjtinha, Agostinhx, GEXIS", genre: "Nacional", origin: "Brasil" },
+      { id: 134, title: "BOMBA PATCH", artist: "Luiz Barata, Nitcho", genre: "Nacional", origin: "Brasil" },
+      { id: 135, title: "PENSANDO EM MIM", artist: "Matchola, 2ZDinizz", genre: "Nacional", origin: "Brasil" },
+      { id: 136, title: "Movimenta", artist: "Maui, Akascagrossa, CL FEZ O BEAT, Caetanoprod", genre: "Nacional", origin: "Brasil" },
+      { id: 137, title: "Lancinha da Barbie", artist: "MC Vinny, MC Kadu, Bomfino, MC Marks, MC Cebezinho", genre: "Nacional", origin: "Brasil" },
+      { id: 138, title: "Faço Acontecer", artist: "NandaTsunami, Pluck D, C4rlinhxs, vvallace", genre: "Nacional", origin: "Brasil" },
+      { id: 139, title: "Tropinha", artist: "Oreia, Thalin, Spinardi, nabru, Augusta Barna", genre: "Nacional", origin: "Brasil" },
+      { id: 140, title: "Brilha Igual Sol", artist: "Zudizilla", genre: "Nacional", origin: "Brasil" },
+      { id: 141, title: "RPB", artist: "Emicida, Puro Suco", genre: "Nacional", origin: "Brasil" },
+      { id: 142, title: "Homem Gol", artist: "Rincon Sapiência, Marissol Mwaba, Péricles", genre: "Nacional", origin: "Brasil" },
+      { id: 143, title: "Bola Uma Vela (Trava Chip)", artist: "MC Meno K, DJ Yuri Pedrada", genre: "Nacional", origin: "Brasil" },
+      { id: 144, title: "País da Maracutaia", artist: "MC Hariel, André Nine, prodPdrin", genre: "Nacional", origin: "Brasil" },
+      { id: 145, title: "Mente Barulhenta", artist: "MC IG, MC Lele JP, DJ Oreia, DJ Noiskita", genre: "Nacional", origin: "Brasil" },
+      { id: 146, title: "400K 2", artist: "MC IG, DJ Hyago", genre: "Nacional", origin: "Brasil" },
+      { id: 147, title: "MACETINHO", artist: "MC Mari, Jall, Vitti, LKAHH, WAVE", genre: "Nacional", origin: "Brasil" },
+      { id: 148, title: "O Crime Tá Virando Moda", artist: "MC Negão Original, Oruam, MC Meno K, DJ David LP", genre: "Nacional", origin: "Brasil" },
+      { id: 149, title: "Parabéns Gostosa (Semi Nua)", artist: "MC GP, Marquinho no Beat, DJ Guh Mix", genre: "Nacional", origin: "Brasil" },
+      { id: 150, title: "Ai Se Seu Closet Falasse (Semi Nua)", artist: "MC Negão Original, DJ Guh Mix, Marquinho no Beat", genre: "Nacional", origin: "Brasil" },
+      { id: 151, title: "FACECARD", artist: "Teto, WIU, Yuri Redicopa", genre: "Nacional", origin: "Brasil" },
+      { id: 152, title: "Telefone", artist: "Luísa Sonza", genre: "Nacional", origin: "Brasil" },
+      { id: 153, title: "Faz Tanto Tempo", artist: "Jovem Dionísio", genre: "Nacional", origin: "Brasil" },
+      { id: 154, title: "Na Calada da Tarde", artist: "Lagum", genre: "Nacional", origin: "Brasil" },
+      { id: 155, title: "Velho Jeans Rasgado", artist: "Black Pantera", genre: "Nacional", origin: "Brasil" },
+      { id: 156, title: "NÃO CHORE JOÃO", artist: "MORADA", genre: "Nacional", origin: "Brasil" },
+      { id: 157, title: "Melatonin", artist: "Tinashe", genre: "Internacional", origin: "Global" },
+      { id: 158, title: "BbY WOW", artist: "Karol G feat. Judeline and Rusowsky", genre: "Internacional", origin: "Global" },
+      { id: 159, title: "Choosin’ Texas", artist: "Ella Langley", genre: "Internacional", origin: "Global" },
+      { id: 160, title: "I Can’t Wait", artist: "Phoebe Bridgers", genre: "Internacional", origin: "Global" },
+      { id: 161, title: "Janice STFU", artist: "Drake", genre: "Internacional", origin: "Global" },
+      { id: 162, title: "Streets of Minneapolis", artist: "Bruce Springsteen", genre: "Internacional", origin: "Global" },
+      { id: 163, title: "Dai Dai", artist: "Shakira and Burna Boy", genre: "Internacional", origin: "Global" },
+      { id: 164, title: "Aperture", artist: "Harry Styles", genre: "Internacional", origin: "Global" },
+      { id: 165, title: "u + me = < 3", artist: "Olivia Rodrigo", genre: "Internacional", origin: "Global" },
+      { id: 166, title: "Spend Dat", artist: "Yung Miami", genre: "Internacional", origin: "Global" },
+      { id: 167, title: "The Bridge", artist: "Kelela feat. PinkPantheress", genre: "Internacional", origin: "Global" },
+      { id: 168, title: "SS26", artist: "Charli XCX", genre: "Internacional", origin: "Global" },
+      { id: 169, title: "WTF GOIN", artist: "Belly Gang Kushington feat. 21 Savage", genre: "Internacional", origin: "Global" },
+      { id: 170, title: "Brand New Chanel$", artist: "Slayyyter", genre: "Internacional", origin: "Global" },
+      { id: 171, title: "Cuerpo (Tumbao)", artist: "Beyoncé feat. Maluma", genre: "Internacional", origin: "Global" },
+      { id: 172, title: "I Know!", artist: "Swapmeet", genre: "Internacional", origin: "Global" },
+      { id: 173, title: "Danceteria", artist: "Madonna", genre: "Internacional", origin: "Global" },
+      { id: 174, title: "Lovefield", artist: "Underscores", genre: "Internacional", origin: "Global" },
+      { id: 175, title: "Hooligan", artist: "BTS", genre: "Internacional", origin: "Global" },
+      { id: 176, title: "Stateside (Remix)", artist: "PinkPantheress and Zara Larsson", genre: "Internacional", origin: "Global" },
+      { id: 177, title: "Ain’t in LA", artist: "Adéla", genre: "Internacional", origin: "Global" },
+      { id: 178, title: "E85", artist: "Don Toliver", genre: "Internacional", origin: "Global" },
+      { id: 179, title: "Dracula (Jennie Remix)", artist: "Tame Impala feat. Jennie", genre: "Internacional", origin: "Global" },
+      { id: 180, title: "BIAF<3", artist: "Young Miko", genre: "Internacional", origin: "Global" },
+      { id: 181, title: "Good Flirts", artist: "Baby Keem feat. Kendrick Lamar and Momo Boyd", genre: "Internacional", origin: "Global" },
+      { id: 182, title: "Sexistential", artist: "Robyn", genre: "Internacional", origin: "Global" },
+      { id: 183, title: "Quebec", artist: "Drake", genre: "Internacional", origin: "Global" },
+      { id: 184, title: "American Cars", artist: "Noah Kahan", genre: "Internacional", origin: "Global" },
+      { id: 185, title: "That Girl", artist: "Tyla", genre: "Internacional", origin: "Global" },
+      { id: 186, title: "Kamikazi", artist: "D’Angelo and Slingbaum", genre: "Internacional", origin: "Global" },
+      { id: 187, title: "Tonto", artist: "J Balvin, DJ Snake, and Ryan Castro", genre: "Internacional", origin: "Global" },
+      { id: 188, title: "Nosedive", artist: "Man/Woman/Chainsaw", genre: "Internacional", origin: "Global" },
+      { id: 189, title: "It All Fell in the River", artist: "Cameron Winter", genre: "Internacional", origin: "Global" },
+      { id: 190, title: "Safety", artist: "J Cole", genre: "Internacional", origin: "Global" },
+      { id: 191, title: "Mi Gran Amor", artist: "Becky G and Santana", genre: "Internacional", origin: "Global" },
+      { id: 192, title: "SaWaDiKa", artist: "Lisa", genre: "Internacional", origin: "Global" },
+      { id: 193, title: "My Life", artist: "Julia Cumming", genre: "Internacional", origin: "Global" },
+      { id: 194, title: "Punk Rocky", artist: "A$AP Rocky", genre: "Internacional", origin: "Global" },
+      { id: 195, title: "The Greatest Show on Earth", artist: "U2", genre: "Internacional", origin: "Global" },
+      { id: 196, title: "White Feather Hawk Tail Deer Hunter", artist: "Lana Del Rey", genre: "Internacional", origin: "Global" },
+      { id: 197, title: "Real Magic", artist: "Star Moles", genre: "Internacional", origin: "Global" },
+      { id: 198, title: "I Hate Nashville", artist: "Ashley Monroe", genre: "Internacional", origin: "Global" },
+      { id: 199, title: "Dine N’Dash", artist: "The Strokes", genre: "Internacional", origin: "Global" },
+      { id: 200, title: "Mexico Honey", artist: "Kacey Musgraves", genre: "Internacional", origin: "Global" },
+      { id: 201, title: "All I Did Was Dream of You", artist: "Beabadoobee feat. the Marías", genre: "Internacional", origin: "Global" },
+      { id: 202, title: "Aces", artist: "Fall Out Boy", genre: "Internacional", origin: "Global" },
+      { id: 203, title: "i deserve better.", artist: "Bella Kay", genre: "Internacional", origin: "Global" },
+      { id: 204, title: "Ever Since U Left Me (I Went Deaf)", artist: "Max B and French Montana", genre: "Internacional", origin: "Global" },
+      { id: 205, title: "Kid With the Crown", artist: "This Is Lorelei", genre: "Internacional", origin: "Global" },
+      { id: 206, title: "I Knew It, I Knew You", artist: "Taylor Swift", genre: "Internacional", origin: "Global" },
+      { id: 207, title: "Afraid of the Dark", artist: "Halsey", genre: "Internacional", origin: "Global" },
+      { id: 208, title: "Blow the Speaker .", artist: "fakemink", genre: "Internacional", origin: "Global" },
+      { id: 209, title: "Homewrecker", artist: "Sombr", genre: "Internacional", origin: "Global" },
+      { id: 210, title: "Who’s Got a Problem With GENA", artist: "GENA", genre: "Internacional", origin: "Global" },
+      { id: 211, title: "Leak It", artist: "FLO", genre: "Internacional", origin: "Global" },
+      { id: 212, title: "Low Life", artist: "Lucinda Williams", genre: "Internacional", origin: "Global" },
+      { id: 213, title: "Ghetto Love Story", artist: "BabyChiefDoIt", genre: "Internacional", origin: "Global" },
+      { id: 214, title: "Deep End", artist: "Julia Wolf", genre: "Internacional", origin: "Global" },
+      { id: 215, title: "Danger", artist: "Nia Archives", genre: "Internacional", origin: "Global" },
+      { id: 216, title: "Jackpot", artist: "Lip Critic", genre: "Internacional", origin: "Global" },
+      { id: 217, title: "Apple Juice", artist: "Rapsody", genre: "Internacional", origin: "Global" },
+      { id: 218, title: "I Feel Hope Coming", artist: "Alabama Shakes", genre: "Internacional", origin: "Global" },
+      { id: 219, title: "L.U.C.K.Y", artist: "Fcukers", genre: "Internacional", origin: "Global" },
+      { id: 220, title: "Born to Kill", artist: "Social Distortion", genre: "Internacional", origin: "Global" },
+      { id: 221, title: "Tiger Tiger", artist: "iKeda", genre: "Internacional", origin: "Global" },
+      { id: 222, title: "Stupid Bitches", artist: "Grace Ives", genre: "Internacional", origin: "Global" },
+      { id: 223, title: "Tom and Jerry", artist: "John Mayer", genre: "Internacional", origin: "Global" },
+      { id: 224, title: "PQC", artist: "Daine", genre: "Internacional", origin: "Global" },
+      { id: 225, title: "idk idk", artist: "Jim Legxacy", genre: "Internacional", origin: "Global" },
+      { id: 226, title: "You Will Never Be Alone in Barcelona", artist: "2charm", genre: "Internacional", origin: "Global" },
+      { id: 227, title: "Alcohol of Fame", artist: "Luke Combs", genre: "Internacional", origin: "Global" },
+      { id: 228, title: "Let ‘Em Know", artist: "T.I.", genre: "Internacional", origin: "Global" },
+      { id: 229, title: "End of an Era", artist: "Niall Horan", genre: "Internacional", origin: "Global" },
+      { id: 230, title: "Sugar Trap", artist: "Jae Stephens", genre: "Internacional", origin: "Global" },
+      { id: 231, title: "Twiggy", artist: "Remi Wolf", genre: "Internacional", origin: "Global" },
+      { id: 232, title: "Black Paint", artist: "Ty Segall", genre: "Internacional", origin: "Global" },
+      { id: 233, title: "Hot & Talking", artist: "Say Now", genre: "Internacional", origin: "Global" },
+      { id: 234, title: "Thank God", artist: "The Kid Laroi", genre: "Internacional", origin: "Global" },
+      { id: 235, title: "Reverse!!", artist: "MNEK", genre: "Internacional", origin: "Global" },
+      { id: 236, title: "Jack Harlow Meal", artist: "Prairie Princess", genre: "Internacional", origin: "Global" },
+      { id: 237, title: "Church Girl", artist: "Carly Pearce", genre: "Internacional", origin: "Global" },
+      { id: 238, title: "I Wanna Love You Babe", artist: "Laundry Day", genre: "Internacional", origin: "Global" },
+      { id: 239, title: "Free Byrd", artist: "Lily Konigsberg", genre: "Internacional", origin: "Global" },
+      { id: 240, title: "Self Aware", artist: "Temper City", genre: "Internacional", origin: "Global" },
+      { id: 241, title: "Growing Underground", artist: "Team Dresch", genre: "Internacional", origin: "Global" },
+      { id: 242, title: "Long Long Road", artist: "Ringo Starr", genre: "Internacional", origin: "Global" },
+      { id: 243, title: "Klouds Will Carry Me to Sleep", artist: "Gelli Haha", genre: "Internacional", origin: "Global" },
+      { id: 244, title: "B.B.B.", artist: "Juvenile feat. Megan Thee Stallion", genre: "Internacional", origin: "Global" },
+      { id: 245, title: "Heaven 2", artist: "Lala Lala", genre: "Internacional", origin: "Global" },
+      { id: 246, title: "Hipster Runoff", artist: "Lex Walton", genre: "Internacional", origin: "Global" },
+      { id: 247, title: "Everything in the Shade", artist: "Fine", genre: "Internacional", origin: "Global" },
+      { id: 248, title: "Whole Lot Coming for You", artist: "Eddie 9V", genre: "Internacional", origin: "Global" },
+      { id: 249, title: "Me vs. Mothra", artist: "Paulie Swan", genre: "Internacional", origin: "Global" },
+      { id: 250, title: "R.I.P Peace", artist: "Liim", genre: "Internacional", origin: "Global" },
+      { id: 251, title: "True Black", artist: "Jay Buchanan", genre: "Internacional", origin: "Global" },
+      { id: 252, title: "Lies", artist: "Zach Bryan feat. Lana Del Rey", genre: "Internacional", origin: "Global" },
+      { id: 253, title: "To Love Somebody", artist: "Holly Humberstone", genre: "Internacional", origin: "Global" },
+      { id: 254, title: "Thank You", artist: "Mike D", genre: "Internacional", origin: "Global" },
+      { id: 255, title: "Out My Body", artist: "Memphis LK", genre: "Internacional", origin: "Global" },
+      { id: 256, title: "Boston", artist: "Stella Lefty", genre: "Internacional", origin: "Global" },
+    ];
+
+    const SONG_MAP = {};
+    for (let i = 0; i < SONGS.length; i += 1) {
+      SONG_MAP[SONGS[i].id] = SONGS[i];
+    }
+
+    function defaultOrder() {
+      const arr = [];
+      for (let i = 0; i < SONGS.length; i += 1) {
+        arr.push(SONGS[i].id);
+      }
+      return arr;
+    }
+
+    let state = {
+      order: defaultOrder(),
+      winners: {},
+      ytIds: {},
+      activeRound: 0,
+      activeMatch: 0,
+      activeDeckSide: 0,
+      autoAdvance: true,
+      viewMode: `arena`,
+      queueFilter: `all`,
+      bracketRegion: 0
+    };
+
+    let timerSeconds = 60;
+    let timerInterval = null;
+    let toastTimer = null;
+
+    function matchKey(roundIdx, matchIdx) {
+      return `r${roundIdx}-m${matchIdx}`;
+    }
+
+    function getMatchParticipants(roundIdx, matchIdx) {
+      if (roundIdx === 0) {
+        return {
+          aId: state.order[matchIdx * 2] || null,
+          bId: state.order[matchIdx * 2 + 1] || null
+        };
+      }
+      const prevA = state.winners[matchKey(roundIdx - 1, matchIdx * 2)] || null;
+      const prevB = state.winners[matchKey(roundIdx - 1, matchIdx * 2 + 1)] || null;
+      return { aId: prevA, bId: prevB };
+    }
+
+    function getAliveSongIds() {
+      const eliminated = new Set();
+      for (let r = 0; r < ROUNDS.length; r += 1) {
+        const count = ROUNDS[r].matches;
+        for (let m = 0; m < count; m += 1) {
+          const wId = state.winners[matchKey(r, m)];
+          if (!wId) continue;
+          const parts = getMatchParticipants(r, m);
+          if (parts.aId && parts.aId !== wId) eliminated.add(parts.aId);
+          if (parts.bId && parts.bId !== wId) eliminated.add(parts.bId);
+        }
+      }
+      const alive = new Set();
+      for (let i = 0; i < SONGS.length; i += 1) {
+        if (!eliminated.has(SONGS[i].id)) alive.add(SONGS[i].id);
+      }
+      return { alive, eliminated };
+    }
+
+    function cascadeClearDownstream(roundIdx, matchIdx, oldWinnerId) {
+      if (!oldWinnerId) return;
+      let currRound = roundIdx + 1;
+      let currMatch = Math.floor(matchIdx / 2);
+      while (currRound < ROUNDS.length) {
+        const k = matchKey(currRound, currMatch);
+        if (state.winners[k] === oldWinnerId) {
+          delete state.winners[k];
+          currRound += 1;
+          currMatch = Math.floor(currMatch / 2);
+        } else {
+          break;
+        }
+      }
+    }
+
+    function extractYouTubeId(raw) {
+      const text = String(raw || ``).trim();
+      if (!text) return ``;
+      if (/^[a-zA-Z0-9_-]{11}$/.test(text)) return text;
+
+      const vMatch = text.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
+      if (vMatch) return vMatch[1];
+
+      const shortMatch = text.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/);
+      if (shortMatch) return shortMatch[1];
+
+      const embedMatch = text.match(/(?:embed|shorts|live|v)\/([a-zA-Z0-9_-]{11})/);
+      if (embedMatch) return embedMatch[1];
+
+      return null;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(state);
+        } catch (err) {
+          /* ignore transient save errors */
+        }
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById(`toast-bar`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add(`is-visible`);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        el.classList.remove(`is-visible`);
+      }, 2800);
+    }
+
+    function copyTextToClipboard(text, feedbackMsg) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(function() {
+          showToast(feedbackMsg);
+        }).catch(function() {
+          fallbackCopy(text, feedbackMsg);
+        });
+      } else {
+        fallbackCopy(text, feedbackMsg);
+      }
+    }
+
+    function fallbackCopy(text, feedbackMsg) {
+      const ta = document.createElement(`textarea`);
+      ta.value = text;
+      ta.style.position = `fixed`;
+      ta.style.opacity = `0`;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand(`copy`);
+        showToast(feedbackMsg);
+      } catch (e) {
+        showToast(`Copie manualmente: ${text}`);
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* Hoisted UI Handlers */
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const views = [`arena`, `bracket`, `catalog`];
+      for (let i = 0; i < views.length; i += 1) {
+        const v = views[i];
+        const sec = document.getElementById(`view-${v}`);
+        const tab = document.getElementById(`tab-${v}`);
+        if (sec) sec.classList.toggle(`is-hidden`, v !== mode);
+        if (tab) tab.classList.toggle(`is-active`, v === mode);
+      }
+      if (mode === `bracket`) renderBracket();
+      if (mode === `catalog`) renderCatalog();
+      persistState();
+    }
+
+    function setRound(roundIdx) {
+      state.activeRound = roundIdx;
+      state.activeMatch = 0;
+      state.activeDeckSide = 0;
+      resetTimer();
+      renderAll();
+      persistState();
+    }
+
+    function openDuel(roundIdx, matchIdx) {
+      state.activeRound = roundIdx;
+      state.activeMatch = matchIdx;
+      state.activeDeckSide = 0;
+      state.viewMode = `arena`;
+      resetTimer();
+      setViewMode(`arena`);
+      renderAll();
+    }
+
+    function stepDuel(delta) {
+      const total = ROUNDS[state.activeRound].matches;
+      let next = state.activeMatch + delta;
+      if (next < 0) next = total - 1;
+      if (next >= total) next = 0;
+      state.activeMatch = next;
+      state.activeDeckSide = 0;
+      resetTimer();
+      renderArena();
+      renderQueue();
+      persistState();
+    }
+
+    function findNextPendingMatch(startRound, startMatch) {
+      for (let r = startRound; r < ROUNDS.length; r += 1) {
+        const count = ROUNDS[r].matches;
+        const mStart = r === startRound ? startMatch : 0;
+        for (let m = mStart; m < count; m += 1) {
+          const p = getMatchParticipants(r, m);
+          const w = state.winners[matchKey(r, m)];
+          if (p.aId && p.bId && !w) return { round: r, match: m };
+        }
+      }
+      for (let r = 0; r <= startRound; r += 1) {
+        const count = ROUNDS[r].matches;
+        for (let m = 0; m < count; m += 1) {
+          const p = getMatchParticipants(r, m);
+          const w = state.winners[matchKey(r, m)];
+          if (p.aId && p.bId && !w) return { round: r, match: m };
+        }
+      }
+      return null;
+    }
+
+    function jumpToNextPending() {
+      const found = findNextPendingMatch(state.activeRound, state.activeMatch + 1);
+      if (!found) {
+        showToast(`Todos os duelos prontos já foram decididos!`);
+        return;
+      }
+      state.activeRound = found.round;
+      state.activeMatch = found.match;
+      state.activeDeckSide = 0;
+      resetTimer();
+      renderAll();
+      persistState();
+    }
+
+    function selectWinner(side) {
+      const parts = getMatchParticipants(state.activeRound, state.activeMatch);
+      const chosenId = side === 0 ? parts.aId : parts.bId;
+      if (!chosenId) {
+        showToast(`Aguarde as duas músicas avançarem para este confronto.`);
+        return;
+      }
+      if (!parts.aId || !parts.bId) {
+        showToast(`A outra vaga deste duelo ainda está aguardando definição.`);
+        return;
+      }
+      const k = matchKey(state.activeRound, state.activeMatch);
+      const prevWinner = state.winners[k];
+      if (prevWinner && prevWinner !== chosenId) {
+        cascadeClearDownstream(state.activeRound, state.activeMatch, prevWinner);
+      }
+      state.winners[k] = chosenId;
+      const song = SONG_MAP[chosenId];
+      showToast(`Vencedora definida: ${song.title} (${song.artist})`);
+
+      if (state.activeRound === 7) {
+        renderAll();
+        persistState();
+        return;
+      }
+
+      if (state.autoAdvance) {
+        const nextPending = findNextPendingMatch(state.activeRound, state.activeMatch + 1);
+        if (nextPending) {
+          state.activeRound = nextPending.round;
+          state.activeMatch = nextPending.match;
+          state.activeDeckSide = 0;
+          resetTimer();
+        }
+      }
+      renderAll();
+      persistState();
+    }
+
+    function clearCurrentWinner() {
+      const k = matchKey(state.activeRound, state.activeMatch);
+      const prevWinner = state.winners[k];
+      if (!prevWinner) {
+        showToast(`Este duelo ainda está pendente.`);
+        return;
+      }
+      cascadeClearDownstream(state.activeRound, state.activeMatch, prevWinner);
+      delete state.winners[k];
+      renderAll();
+      persistState();
+      showToast(`Escolha do duelo limpa.`);
+    }
+
+    function toggleAutoAdvance(checked) {
+      state.autoAdvance = Boolean(checked);
+      persistState();
+    }
+
+    function loadDeckSide(side) {
+      state.activeDeckSide = side;
+      renderDeck();
+      persistState();
+    }
+
+    function handleYoutubeInput(side, rawVal) {
+      const parts = getMatchParticipants(state.activeRound, state.activeMatch);
+      const songId = side === 0 ? parts.aId : parts.bId;
+      const statusEl = document.getElementById(side === 0 ? `yt-status-a` : `yt-status-b`);
+      if (!songId) return;
+
+      const trimmed = String(rawVal || ``).trim();
+      if (!trimmed) {
+        delete state.ytIds[songId];
+        if (statusEl) {
+          statusEl.textContent = `Nenhum vídeo vinculado`;
+          statusEl.className = `yt-status-line`;
+        }
+        renderHUD();
+        renderDeck();
+        persistState();
+        return;
+      }
+
+      const extracted = extractYouTubeId(trimmed);
+      if (extracted) {
+        state.ytIds[songId] = extracted;
+        if (statusEl) {
+          statusEl.textContent = `ID vinculado: ${extracted}`;
+          statusEl.className = `yt-status-line is-ok`;
+        }
+        state.activeDeckSide = side;
+        renderHUD();
+        renderDeck();
+        persistState();
+      } else {
+        if (statusEl) {
+          statusEl.textContent = `Link/ID inválido. Cole um link do YouTube ou ID de 11 caracteres.`;
+          statusEl.className = `yt-status-line is-err`;
+        }
+      }
+    }
+
+    function clearYoutubeId(side) {
+      const parts = getMatchParticipants(state.activeRound, state.activeMatch);
+      const songId = side === 0 ? parts.aId : parts.bId;
+      const inputEl = document.getElementById(side === 0 ? `yt-input-a` : `yt-input-b`);
+      if (inputEl) inputEl.value = ``;
+      if (songId) delete state.ytIds[songId];
+      renderArena();
+      renderHUD();
+      persistState();
+    }
+
+    function openTrackSearch(side) {
+      const parts = getMatchParticipants(state.activeRound, state.activeMatch);
+      const songId = side === 0 ? parts.aId : parts.bId;
+      if (!songId) return;
+      copyTrackSearchById(songId);
+    }
+
+    function copyTrackSearchById(songId) {
+      const song = SONG_MAP[songId];
+      if (!song) return;
+      const ytId = state.ytIds[songId];
+      if (ytId) {
+        copyTextToClipboard(`youtu.be/${ytId}`, `Link copiado (youtu.be/${ytId})! Cole no navegador para abrir.`);
+      } else {
+        const query = `${song.title} ${song.artist}`;
+        copyTextToClipboard(query, `Busca copiada: "${query}" — cole na pesquisa do youtube.com.`);
+      }
+    }
+
+    function copyDeckTarget() {
+      const parts = getMatchParticipants(state.activeRound, state.activeMatch);
+      const songId = state.activeDeckSide === 0 ? parts.aId : parts.bId;
+      if (!songId) {
+        showToast(`Nenhuma faixa carregada no player.`);
+        return;
+      }
+      copyTrackSearchById(songId);
+    }
+
+    /* 1-Minute Duel Timer */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      const mm = m < 10 ? `0${m}` : `${m}`;
+      const ss = s < 10 ? `0${s}` : `${s}`;
+      return `${mm}:${ss}`;
+    }
+
+    function playEndBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = `sine`;
+        osc.frequency.value = 660;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+      } catch (e) {
+        /* audio blocked */
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById(`btn-timer-toggle`);
+      const eq = document.getElementById(`deck-equalizer`);
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (btn) btn.textContent = `Retomar`;
+        if (eq) eq.classList.remove(`is-playing`);
+        return;
+      }
+      if (timerSeconds <= 0) timerSeconds = 60;
+      if (btn) btn.textContent = `Pausar`;
+      if (eq) eq.classList.add(`is-playing`);
+      timerInterval = setInterval(function() {
+        timerSeconds -= 1;
+        const readout = document.getElementById(`timer-readout`);
+        if (readout) readout.textContent = formatTime(Math.max(0, timerSeconds));
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          if (btn) btn.textContent = `Reiniciar 1:00`;
+          if (eq) eq.classList.remove(`is-playing`);
+          playEndBeep();
+          showToast(`Tempo de 1 minuto concluído!`);
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 60;
+      const readout = document.getElementById(`timer-readout`);
+      const btn = document.getElementById(`btn-timer-toggle`);
+      const eq = document.getElementById(`deck-equalizer`);
+      if (readout) readout.textContent = `01:00`;
+      if (btn) btn.textContent = `Iniciar 1:00`;
+      if (eq) eq.classList.remove(`is-playing`);
+    }
+
+    function setQueueFilter(filter) {
+      state.queueFilter = filter;
+      const ids = [`all`, `pending`, `done`];
+      for (let i = 0; i < ids.length; i += 1) {
+        const b = document.getElementById(`qfilter-${ids[i]}`);
+        if (b) b.classList.toggle(`is-active`, ids[i] === filter);
+      }
+      renderQueue();
+      persistState();
+    }
+
+    function setBracketRegion(regIdx) {
+      state.bracketRegion = regIdx;
+      for (let i = 0; i < 5; i += 1) {
+        const b = document.getElementById(`breg-${i}`);
+        if (b) b.classList.toggle(`is-active`, i === regIdx);
+      }
+      renderBracket();
+      persistState();
+    }
+
+    function shuffleBracket(btn) {
+      const decidedCount = Object.keys(state.winners).length;
+      if (decidedCount > 0 && btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar Embaralhar`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Embaralhar Chaves`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Embaralhar Chaves`;
+      }
+      const arr = state.order.slice();
+      for (let i = arr.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      state.order = arr;
+      state.winners = {};
+      state.activeRound = 0;
+      state.activeMatch = 0;
+      state.activeDeckSide = 0;
+      resetTimer();
+      renderAll();
+      persistState();
+      showToast(`As 256 músicas foram embaralhadas em um novo chaveamento!`);
+    }
+
+    function resetTournament(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Confirmar Reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Resetar Copa`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Resetar Copa`;
+      }
+      state.order = defaultOrder();
+      state.winners = {};
+      state.activeRound = 0;
+      state.activeMatch = 0;
+      state.activeDeckSide = 0;
+      resetTimer();
+      renderAll();
+      persistState();
+      showToast(`Copa Musical 2026 resetada para o estado inicial.`);
+    }
+
+    function exportTournament() {
+      const lines = [
+        `COPA DO MUNDO MUSICAL 2026 — RESUMO DO CHAVEAMENTO`,
+        `Duelos decididos: ${Object.keys(state.winners).length} / 255`,
+        ``
+      ];
+      const champId = state.winners[`r7-m0`];
+      if (champId && SONG_MAP[champId]) {
+        const c = SONG_MAP[champId];
+        lines.push(`CAMPEÃ 2026: ${c.title} — ${c.artist} (${c.genre} | ${c.origin})`);
+        lines.push(``);
+      }
+      for (let r = ROUNDS.length - 1; r >= 0; r -= 1) {
+        const count = ROUNDS[r].matches;
+        const decidedInRound = [];
+        for (let m = 0; m < count; m += 1) {
+          const wId = state.winners[matchKey(r, m)];
+          const p = getMatchParticipants(r, m);
+          if (wId && p.aId && p.bId) {
+            const sA = SONG_MAP[p.aId];
+            const sB = SONG_MAP[p.bId];
+            const sW = SONG_MAP[wId];
+            decidedInRound.push(`  Duelo ${m + 1}: ${sA.title} (${sA.artist}) vs ${sB.title} (${sB.artist}) => Vencedora: ${sW.title}`);
+          }
+        }
+        if (decidedInRound.length > 0) {
+          lines.push(`[${ROUNDS[r].name} — ${ROUNDS[r].short}]`);
+          for (let j = 0; j < decidedInRound.length; j += 1) lines.push(decidedInRound[j]);
+          lines.push(``);
+        }
+      }
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `copa_musical_2026_resumo.txt`
+        });
+        showToast(`Resumo exportado em copa_musical_2026_resumo.txt!`);
+      } else {
+        copyTextToClipboard(content, `Resumo copiado para a área de transferência!`);
+      }
+    }
+
+    function updateCatalogYt(songId, rawVal) {
+      const trimmed = String(rawVal || ``).trim();
+      if (!trimmed) {
+        delete state.ytIds[songId];
+        renderHUD();
+        persistState();
+        return;
+      }
+      const id = extractYouTubeId(trimmed);
+      if (id) {
+        state.ytIds[songId] = id;
+        renderHUD();
+        persistState();
+        showToast(`YouTube ID ${id} salvo!`);
+      } else {
+        showToast(`Cole um link válido do YouTube ou ID de 11 caracteres.`);
+      }
+    }
+
+    /* Renderers */
+    function renderHUD() {
+      const totalDecided = Object.keys(state.winners).length;
+      const pct = Math.round((totalDecided / 255) * 100);
+      const { alive } = getAliveSongIds();
+      const ytCount = Object.keys(state.ytIds).length;
+      const roundObj = ROUNDS[state.activeRound];
+
+      const progVal = document.getElementById(`hud-progress-val`);
+      const progPct = document.getElementById(`hud-progress-pct`);
+      const progBar = document.getElementById(`hud-progress-bar`);
+      const roundVal = document.getElementById(`hud-round-val`);
+      const roundCap = document.getElementById(`hud-round-caption`);
+      const aliveVal = document.getElementById(`hud-alive-val`);
+      const ytEl = document.getElementById(`hud-yt-linked`);
+      const champVal = document.getElementById(`hud-champ-val`);
+      const champArtist = document.getElementById(`hud-champ-artist`);
+
+      if (progVal) progVal.textContent = `${totalDecided} / 255`;
+      if (progPct) progPct.textContent = `${pct}% dos duelos decididos`;
+      if (progBar) progBar.style.width = `${pct}%`;
+      if (roundVal) roundVal.textContent = roundObj.name;
+      if (roundCap) roundCap.textContent = `${roundObj.short} (${roundObj.matches} duelos)`;
+      if (aliveVal) aliveVal.textContent = `${alive.size}`;
+      if (ytEl) ytEl.textContent = `${ytCount} com vídeo YouTube vinculado`;
+
+      const champId = state.winners[`r7-m0`];
+      const banner = document.getElementById(`champion-banner`);
+      if (champId && SONG_MAP[champId]) {
+        const champ = SONG_MAP[champId];
+        if (champVal) champVal.textContent = champ.title;
+        if (champArtist) champArtist.textContent = `${champ.artist} • ${champ.genre}`;
+        if (banner) banner.classList.add(`is-visible`);
+        renderPodium(champId);
+      } else {
+        if (champVal) champVal.textContent = `A definir`;
+        if (champArtist) champArtist.textContent = `Decida os 255 confrontos`;
+        if (banner) banner.classList.remove(`is-visible`);
+      }
+    }
+
+    function renderPodium(champId) {
+      const champ = SONG_MAP[champId];
+      const titleEl = document.getElementById(`champ-banner-title`);
+      const subEl = document.getElementById(`champ-banner-sub`);
+      const gridEl = document.getElementById(`podium-grid`);
+      if (titleEl) titleEl.textContent = `${champ.title} — ${champ.artist}`;
+      if (subEl) subEl.textContent = `Gênero: ${champ.genre} • Origem: ${champ.origin} • Campeã invicta após 8 fases mata-mata.`;
+
+      if (!gridEl) return;
+      const finalParts = getMatchParticipants(7, 0);
+      const runnerId = finalParts.aId === champId ? finalParts.bId : finalParts.aId;
+      const semi0 = getMatchParticipants(6, 0);
+      const semi1 = getMatchParticipants(6, 1);
+      const semiLosers = [];
+      if (semi0.aId && semi0.aId !== state.winners[`r6-m0`]) semiLosers.push(semi0.aId);
+      if (semi0.bId && semi0.bId !== state.winners[`r6-m0`]) semiLosers.push(semi0.bId);
+      if (semi1.aId && semi1.aId !== state.winners[`r6-m1`]) semiLosers.push(semi1.aId);
+      if (semi1.bId && semi1.bId !== state.winners[`r6-m1`]) semiLosers.push(semi1.bId);
+
+      let html = `
+        <div class="podium-card">
+          <span class="badge badge-gold">1º LUGAR • CAMPEÃ</span>
+          <h3 style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline);">${champ.title}</h3>
+          <p style="margin:0; color: var(--on-surface-variant);">${champ.artist}</p>
+        </div>
+      `;
+      if (runnerId && SONG_MAP[runnerId]) {
+        const r = SONG_MAP[runnerId];
+        html += `
+          <div class="podium-card">
+            <span class="badge badge-cyan">2º LUGAR • VICE-CAMPEÃ</span>
+            <h3 style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline);">${r.title}</h3>
+            <p style="margin:0; color: var(--on-surface-variant);">${r.artist}</p>
+          </div>
+        `;
+      }
+      for (let i = 0; i < semiLosers.length; i += 1) {
+        const s = SONG_MAP[semiLosers[i]];
+        if (!s) continue;
+        html += `
+          <div class="podium-card">
+            <span class="badge badge-pink">SEMIFINALISTA</span>
+            <h3 style="margin: var(--space-xs) 0 0 0; font-family: var(--font-headline);">${s.title}</h3>
+            <p style="margin:0; color: var(--on-surface-variant);">${s.artist}</p>
+          </div>
+        `;
+      }
+      gridEl.innerHTML = html;
+    }
+
+    function renderRoundTabs() {
+      const container = document.getElementById(`round-tabs`);
+      if (!container) return;
+      let html = ``;
+      for (let r = 0; r < ROUNDS.length; r += 1) {
+        const ro = ROUNDS[r];
+        let done = 0;
+        for (let m = 0; m < ro.matches; m += 1) {
+          if (state.winners[matchKey(r, m)]) done += 1;
+        }
+        const isDone = done === ro.matches;
+        const activeCls = r === state.activeRound ? ` is-active` : ``;
+        const doneCls = isDone ? ` is-complete` : ``;
+        html += `<button type="button" class="round-btn${activeCls}${doneCls}" onclick="setRound(${r})">${ro.name} (${done}/${ro.matches})</button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderSideCard(side, songId, winnerId, bothReady) {
+      const suffix = side === 0 ? `a` : `b`;
+      const card = document.getElementById(`card-${suffix}`);
+      const seedEl = document.getElementById(`seed-${suffix}`);
+      const genreEl = document.getElementById(`genre-${suffix}`);
+      const titleEl = document.getElementById(`title-${suffix}`);
+      const artistEl = document.getElementById(`artist-${suffix}`);
+      const controlsEl = document.getElementById(`controls-${suffix}`);
+      const inputEl = document.getElementById(`yt-input-${suffix}`);
+      const statusEl = document.getElementById(`yt-status-${suffix}`);
+      const ytBtn = document.getElementById(`btn-yt-${suffix}`);
+      const winBtn = document.getElementById(`btn-win-${suffix}`);
+
+      if (card) {
+        card.classList.remove(`is-winner`, `is-loser`);
+        if (winnerId) {
+          card.classList.add(winnerId === songId ? `is-winner` : `is-loser`);
+        }
+      }
+
+      if (!songId || !SONG_MAP[songId]) {
+        if (seedEl) seedEl.textContent = side === 0 ? `VAGA 1` : `VAGA 2`;
+        if (genreEl) genreEl.textContent = `AGUARDANDO`;
+        if (titleEl) titleEl.textContent = `A definir na fase anterior`;
+        if (artistEl) artistEl.textContent = `Decida o confronto anterior para liberar esta música.`;
+        if (controlsEl) controlsEl.classList.add(`is-hidden`);
+        return;
+      }
+
+      if (controlsEl) controlsEl.classList.remove(`is-hidden`);
+      const song = SONG_MAP[songId];
+      const seedStr = song.id < 10 ? `00${song.id}` : song.id < 100 ? `0${song.id}` : `${song.id}`;
+      if (seedEl) seedEl.textContent = `#${seedStr} • ${song.origin.toUpperCase()}`;
+      if (genreEl) genreEl.textContent = song.genre.toUpperCase();
+      if (titleEl) titleEl.textContent = song.title;
+      if (artistEl) artistEl.textContent = song.artist;
+
+      const ytId = state.ytIds[songId] || ``;
+      if (inputEl) inputEl.value = ytId;
+      if (statusEl) {
+        if (ytId) {
+          statusEl.textContent = `ID vinculado: ${ytId}`;
+          statusEl.className = `yt-status-line is-ok`;
+        } else {
+          statusEl.textContent = `Nenhum vídeo vinculado`;
+          statusEl.className = `yt-status-line`;
+        }
+      }
+      if (ytBtn) {
+        ytBtn.textContent = ytId ? `Copiar Link (youtu.be/${ytId})` : `Abrir Busca no YouTube`;
+      }
+
+      if (winBtn) {
+        winBtn.disabled = !bothReady;
+        winBtn.classList.toggle(`is-selected`, winnerId === songId);
+        if (winnerId === songId) {
+          winBtn.textContent = `Vencedora Selecionada ✓`;
+        } else {
+          winBtn.textContent = side === 0 ? `Escolher Faixa 1 como Vencedora` : `Escolher Faixa 2 como Vencedora`;
+        }
+      }
+    }
+
+    function renderDeck() {
+      const parts = getMatchParticipants(state.activeRound, state.activeMatch);
+      const songId = state.activeDeckSide === 0 ? parts.aId : parts.bId;
+      const btn0 = document.getElementById(`deck-btn-0`);
+      const btn1 = document.getElementById(`deck-btn-1`);
+      const sideLabel = document.getElementById(`deck-side-label`);
+      const titleEl = document.getElementById(`deck-track-title`);
+      const artistEl = document.getElementById(`deck-track-artist`);
+      const ytBadge = document.getElementById(`deck-yt-badge`);
+      const copyBtn = document.getElementById(`deck-copy-btn`);
+
+      if (btn0) {
+        btn0.classList.toggle(`is-selected`, state.activeDeckSide === 0);
+        btn0.disabled = !parts.aId;
+      }
+      if (btn1) {
+        btn1.classList.toggle(`is-selected`, state.activeDeckSide === 1);
+        btn1.disabled = !parts.bId;
+      }
+
+      if (!songId || !SONG_MAP[songId]) {
+        if (sideLabel) sideLabel.textContent = `AGUARDANDO FAIXA`;
+        if (titleEl) titleEl.textContent = `Faixa ainda não definida`;
+        if (artistEl) artistEl.textContent = `Conclua os duelos anteriores para carregar aqui.`;
+        if (ytBadge) ytBadge.textContent = `SEM VÍDEO VINCULADO`;
+        if (copyBtn) copyBtn.disabled = true;
+        return;
+      }
+
+      const song = SONG_MAP[songId];
+      const ytId = state.ytIds[songId];
+      if (sideLabel) sideLabel.textContent = state.activeDeckSide === 0 ? `FAIXA 1 SELECIONADA` : `FAIXA 2 SELECIONADA`;
+      if (titleEl) titleEl.textContent = song.title;
+      if (artistEl) artistEl.textContent = `${song.artist} • ${song.genre} (${song.origin})`;
+      if (ytBadge) {
+        ytBadge.textContent = ytId ? `YOUTUBE ID: ${ytId}` : `SEM VÍDEO VINCULADO`;
+        ytBadge.className = ytId ? `badge badge-positive` : `badge badge-gold`;
+      }
+      if (copyBtn) {
+        copyBtn.disabled = false;
+        copyBtn.textContent = ytId ? `Copiar Link (youtu.be/${ytId})` : `Copiar Busca p/ YouTube`;
+      }
+    }
+
+    function renderArena() {
+      const roundObj = ROUNDS[state.activeRound];
+      const parts = getMatchParticipants(state.activeRound, state.activeMatch);
+      const k = matchKey(state.activeRound, state.activeMatch);
+      const winnerId = state.winners[k] || null;
+      const bothReady = Boolean(parts.aId && parts.bId);
+
+      const roundBadge = document.getElementById(`arena-round-badge`);
+      const matchBadge = document.getElementById(`arena-match-badge`);
+      const statusBadge = document.getElementById(`arena-status-badge`);
+      const chkAuto = document.getElementById(`chk-auto-advance`);
+
+      if (roundBadge) roundBadge.textContent = `${roundObj.name.toUpperCase()} • ${roundObj.short}`;
+      if (matchBadge) matchBadge.textContent = `DUELO ${state.activeMatch + 1} / ${roundObj.matches}`;
+      if (statusBadge) {
+        if (winnerId) {
+          statusBadge.textContent = `DECIDIDO`;
+          statusBadge.className = `badge badge-positive`;
+        } else if (bothReady) {
+          statusBadge.textContent = `PENDENTE`;
+          statusBadge.className = `badge badge-gold`;
+        } else {
+          statusBadge.textContent = `AGUARDANDO CHAVE`;
+          statusBadge.className = `badge`;
+        }
+      }
+      if (chkAuto) chkAuto.checked = state.autoAdvance;
+
+      renderSideCard(0, parts.aId, winnerId, bothReady);
+      renderSideCard(1, parts.bId, winnerId, bothReady);
+      renderDeck();
+    }
+
+    function renderQueue() {
+      const roundObj = ROUNDS[state.activeRound];
+      const titleEl = document.getElementById(`queue-title`);
+      const listEl = document.getElementById(`queue-list`);
+      const searchEl = document.getElementById(`queue-search`);
+      if (titleEl) titleEl.textContent = `${roundObj.name} (${roundObj.matches} duelos)`;
+      if (!listEl) return;
+
+      const q = (searchEl ? searchEl.value : ``).trim().toLowerCase();
+      let html = ``;
+      let shown = 0;
+
+      for (let m = 0; m < roundObj.matches; m += 1) {
+        const parts = getMatchParticipants(state.activeRound, m);
+        const wId = state.winners[matchKey(state.activeRound, m)] || null;
+        if (state.queueFilter === `pending` && wId) continue;
+        if (state.queueFilter === `done` && !wId) continue;
+
+        const sA = parts.aId ? SONG_MAP[parts.aId] : null;
+        const sB = parts.bId ? SONG_MAP[parts.bId] : null;
+        const hay = `${sA ? sA.title + ' ' + sA.artist : ''} ${sB ? sB.title + ' ' + sB.artist : ''}`.toLowerCase();
+        if (q && hay.indexOf(q) === -1) continue;
+
+        shown += 1;
+        const activeCls = m === state.activeMatch ? ` is-active` : ``;
+        const aName = sA ? sA.title : `A definir`;
+        const bName = sB ? sB.title : `A definir`;
+        const aWinCls = wId && sA && wId === sA.id ? ` class="winner-mark"` : ``;
+        const bWinCls = wId && sB && wId === sB.id ? ` class="winner-mark"` : ``;
+        const statusStr = wId ? `Decidido ✓` : (sA && sB ? `Pendente` : `Aguardando`);
+
+        html += `
+          <button type="button" class="queue-item${activeCls}" onclick="openDuel(${state.activeRound}, ${m})">
+            <div class="queue-item-head">
+              <span>Duelo ${m + 1}</span>
+              <span>${statusStr}</span>
+            </div>
+            <div class="queue-item-tracks">
+              <span${aWinCls}>${aName}</span>
+              <span style="color: var(--on-surface-variant);">×</span>
+              <span${bWinCls}>${bName}</span>
+            </div>
+          </button>
+        `;
+      }
+
+      if (shown === 0) {
+        html = `<div class="track-empty">Nenhum duelo encontrado com esse filtro.</div>`;
+      }
+      listEl.innerHTML = html;
+    }
+
+    function renderBracket() {
+      const colsEl = document.getElementById(`bracket-columns`);
+      if (!colsEl) return;
+
+      const reg = state.bracketRegion;
+      let roundsToShow = [];
+      if (reg < 4) {
+        roundsToShow = [
+          { r: 0, start: reg * 32, count: 32 },
+          { r: 1, start: reg * 16, count: 16 },
+          { r: 2, start: reg * 8, count: 8 },
+          { r: 3, start: reg * 4, count: 4 }
+        ];
+      } else {
+        roundsToShow = [
+          { r: 4, start: 0, count: 8 },
+          { r: 5, start: 0, count: 4 },
+          { r: 6, start: 0, count: 2 },
+          { r: 7, start: 0, count: 1 }
+        ];
+      }
+
+      let html = ``;
+      for (let i = 0; i < roundsToShow.length; i += 1) {
+        const cfg = roundsToShow[i];
+        const ro = ROUNDS[cfg.r];
+        html += `<div class="bracket-col"><div class="bracket-col-title">${ro.name} (${ro.short})</div><div class="bracket-matches">`;
+        for (let m = cfg.start; m < cfg.start + cfg.count; m += 1) {
+          const p = getMatchParticipants(cfg.r, m);
+          const wId = state.winners[matchKey(cfg.r, m)] || null;
+          const sA = p.aId ? SONG_MAP[p.aId] : null;
+          const sB = p.bId ? SONG_MAP[p.bId] : null;
+          const winA = wId && sA && wId === sA.id ? ` is-win` : ``;
+          const winB = wId && sB && wId === sB.id ? ` is-win` : ``;
+          html += `
+            <button type="button" class="bracket-match-btn" onclick="openDuel(${cfg.r}, ${m})">
+              <div class="bracket-slot${winA}">
+                <span class="bracket-slot-name">${sA ? `${sA.title} — ${sA.artist}` : `A definir`}</span>
+              </div>
+              <div class="bracket-slot${winB}">
+                <span class="bracket-slot-name">${sB ? `${sB.title} — ${sB.artist}` : `A definir`}</span>
+              </div>
+            </button>
+          `;
+        }
+        html += `</div></div>`;
+      }
+      colsEl.innerHTML = html;
+    }
+
+    function renderCatalog() {
+      const gridEl = document.getElementById(`catalog-grid`);
+      if (!gridEl) return;
+      const q = (document.getElementById(`cat-search`) ? document.getElementById(`cat-search`).value : ``).trim().toLowerCase();
+      const orig = document.getElementById(`cat-origin`) ? document.getElementById(`cat-origin`).value : `all`;
+      const stat = document.getElementById(`cat-status`) ? document.getElementById(`cat-status`).value : `all`;
+
+      const { alive, eliminated } = getAliveSongIds();
+      const champId = state.winners[`r7-m0`] || null;
+
+      let html = ``;
+      let count = 0;
+
+      for (let i = 0; i < SONGS.length; i += 1) {
+        const s = SONGS[i];
+        if (orig !== `all` && s.origin !== orig) continue;
+        if (stat === `alive` && !alive.has(s.id)) continue;
+        if (stat === `eliminated` && !eliminated.has(s.id)) continue;
+        if (stat === `linked` && !state.ytIds[s.id]) continue;
+
+        const hay = `${s.title} ${s.artist} ${s.genre}`.toLowerCase();
+        if (q && hay.indexOf(q) === -1) continue;
+
+        count += 1;
+        const isChamp = champId === s.id;
+        const isAlive = alive.has(s.id);
+        const cardCls = isChamp ? ` is-champ` : isAlive ? ` is-alive` : ` is-eliminated`;
+        const statusText = isChamp ? `CAMPEÃ 2026` : isAlive ? `NA DISPUTA` : `ELIMINADA`;
+        const ytId = state.ytIds[s.id] || ``;
+        const seedStr = s.id < 10 ? `00${s.id}` : s.id < 100 ? `0${s.id}` : `${s.id}`;
+
+        html += `
+          <article class="catalog-card${cardCls}">
+            <div class="track-tags">
+              <span class="badge ${s.origin === 'Brasil' ? 'badge-cyan' : 'badge-pink'}">#${seedStr} • ${s.origin.toUpperCase()}</span>
+              <span class="badge ${isChamp ? 'badge-gold' : isAlive ? 'badge-positive' : ''}">${statusText}</span>
+            </div>
+            <div>
+              <h3 style="margin:0; font-family: var(--font-headline); font-size: var(--subhead-size);">${s.title}</h3>
+              <p style="margin: 2px 0 0 0; color: var(--on-surface-variant);">${s.artist} • ${s.genre}</p>
+            </div>
+            <div class="yt-field-group">
+              <label class="field-label" for="cat-yt-${s.id}">YouTube ID ou Link</label>
+              <input type="text" class="input-neon" id="cat-yt-${s.id}" value="${ytId}" placeholder="Cole link ou ID" onchange="updateCatalogYt(${s.id}, this.value)">
+            </div>
+            <button type="button" class="btn btn-cyan" onclick="copyTrackSearchById(${s.id})">
+              ${ytId ? `Copiar Link (youtu.be/${ytId})` : `Copiar Busca p/ YouTube`}
+            </button>
+          </article>
+        `;
+      }
+
+      if (count === 0) {
+        html = `<div class="track-empty">Nenhuma faixa encontrada para os filtros selecionados.</div>`;
+      }
+      gridEl.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderHUD();
+      renderRoundTabs();
+      renderArena();
+      renderQueue();
+      if (state.viewMode === `bracket`) renderBracket();
+      if (state.viewMode === `catalog`) renderCatalog();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.order) && saved.order.length === 256) state.order = saved.order;
+            if (saved.winners && typeof saved.winners === `object`) state.winners = saved.winners;
+            if (saved.ytIds && typeof saved.ytIds === `object`) state.ytIds = saved.ytIds;
+            if (typeof saved.activeRound === `number`) state.activeRound = saved.activeRound;
+            if (typeof saved.activeMatch === `number`) state.activeMatch = saved.activeMatch;
+            if (typeof saved.activeDeckSide === `number`) state.activeDeckSide = saved.activeDeckSide;
+            if (typeof saved.autoAdvance === `boolean`) state.autoAdvance = saved.autoAdvance;
+            if (typeof saved.viewMode === `string`) state.viewMode = saved.viewMode;
+            if (typeof saved.queueFilter === `string`) state.queueFilter = saved.queueFilter;
+            if (typeof saved.bracketRegion === `number`) state.bracketRegion = saved.bracketRegion;
+          }
+        } catch (err) {
+          /* start with fresh state */
+        }
+      }
+
+      setQueueFilter(state.queueFilter);
+      setBracketRegion(state.bracketRegion);
+      setViewMode(state.viewMode);
+      renderAll();
+
+      document.addEventListener(`keydown`, function(e) {
+        if (state.viewMode !== `arena`) return;
+        const activeTag = document.activeElement ? document.activeElement.tagName : ``;
+        if (activeTag === `INPUT` || activeTag === `TEXTAREA` || activeTag === `SELECT`) return;
+        if (e.key === `ArrowLeft`) {
+          stepDuel(-1);
+        } else if (e.key === `ArrowRight`) {
+          stepDuel(1);
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
+  const validId = v => /^[A-Za-z0-9_-]{11}$/.test(v);
+  let peer = null, role = 'solo', hostConn = null, roomCode = '', myVote = null, tally = { a: [], b: [] };
+  const conns = new Set(), votes = new Map(), tried = new Set();
+  const curKey = () => matchKey(state.activeRound, state.activeMatch);
+
+  /* Salvar no navegador */
+  try {
+    const s = JSON.parse(store('copa-state-2') || 'null');
+    if (s && Array.isArray(s.order) && s.order.length === 256) Object.assign(state, s);
+  } catch (e) {}
+  const oldPersist = persistState;
+  persistState = async function(){ if (role === 'guest') return; store('copa-state-2', JSON.stringify(state)); return oldPersist(); };
+
+  /* Painel da sala */
+  const panel = make('section', 'neon-panel is-cyan');
+  panel.innerHTML = `<h2 style="margin:0 0 8px;font-size:var(--subhead-size)">Votar com os amigos</h2>
+    <div class="room-row" id="room-setup">
+      <input class="input-neon" id="room-name" placeholder="Seu nome" maxlength="20">
+      <button class="btn btn-pink" id="room-host">Criar sala (sou o host)</button>
+      <input class="input-neon" id="room-code" placeholder="Código da sala" maxlength="6">
+      <button class="btn btn-cyan" id="room-join">Entrar na sala</button>
+    </div>
+    <p id="room-status" role="status">Jogando sozinho.</p>
+    <p id="room-tally"></p>
+    <div class="room-row" id="room-host-tools" hidden>
+      <button class="btn btn-gold" id="room-close">Encerrar votação</button>
+      <button class="btn" id="room-tie-a" hidden>Desempatar: faixa 1</button>
+      <button class="btn" id="room-tie-b" hidden>Desempatar: faixa 2</button>
+    </div>
+    <details id="room-key-box"><summary>Carregar vídeos automaticamente (opcional)</summary>
+      <p>Cole uma chave da YouTube Data API v3. Ela fica só neste navegador. A cota gratuita diária de buscas é limitada (cerca de 100).</p>
+      <input class="input-neon" id="yt-key" type="password" placeholder="Chave da API">
+    </details>`;
+  document.querySelector('.page-grid').prepend(panel);
+  $('room-name').value = store('copa-name') || '';
+  $('yt-key').value = store('copa-ytkey') || '';
+  $('yt-key').onchange = e => { store('copa-ytkey', e.target.value.trim()); tried.clear(); renderDeck(); };
+  const status = t => { $('room-status').textContent = t; };
+  const myName = () => { const n = $('room-name').value.trim() || 'Anônimo'; store('copa-name', n); return n; };
+
+  /* Players */
+  ['a', 'b'].forEach(s => { const box = make('div', 'yt-box'); box.id = 'player-' + s; $('card-' + s).prepend(box); });
+  function renderPlayers(){
+    const p = getMatchParticipants(state.activeRound, state.activeMatch);
+    [['a', p.aId], ['b', p.bId]].forEach(([s, songId]) => {
+      const box = $('player-' + s), id = songId ? state.ytIds[songId] || '' : '';
+      const sig = songId + ':' + id;
+      if (box.dataset.sig === sig) return;           // não reinicia o vídeo à toa
+      box.dataset.sig = sig; box.textContent = '';
+      if (validId(id)) {
+        const f = make('iframe');
+        f.src = 'https://www.youtube.com/embed/' + id + '?playsinline=1';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin'; f.title = SONG_MAP[songId].title;
+        box.append(f);
+      } else if (songId) {
+        const a = make('a', 'btn', 'Procurar no YouTube'); a.target = '_blank'; a.rel = 'noopener';
+        a.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(SONG_MAP[songId].title + ' ' + SONG_MAP[songId].artist);
+        box.append(a);
+        findVideo(songId);
+      }
+    });
+  }
+  async function findVideo(songId){
+    const key = store('copa-ytkey');
+    if (role === 'guest' || !key || tried.has(songId)) return;
+    tried.add(songId);
+    const song = SONG_MAP[songId];
+    try {
+      const r = await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=1&q=' + encodeURIComponent(song.title + ' ' + song.artist) + '&key=' + encodeURIComponent(key));
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error && d.error.message);
+      const id = d.items[0] && d.items[0].id.videoId;
+      if (id) { state.ytIds[songId] = id; renderAll(); persistState(); }
+    } catch (e) { showToast('Busca automática falhou (chave ou cota). Cole o link manualmente.'); }
+  }
+
+  /* Sincronização: o host manda o estado, os convidados mandam o voto */
+  const snapshot = () => ({ t: 'state', s: { order: state.order, winners: state.winners, ytIds: state.ytIds, activeRound: state.activeRound, activeMatch: state.activeMatch }, tally });
+  function count(){
+    tally = { a: [], b: [] };
+    votes.forEach(v => { if (v.key === curKey()) tally[v.side ? 'b' : 'a'].push(v.name); });
+  }
+  function broadcast(){
+    if (role !== 'host') return;
+    count(); conns.forEach(c => c.open && c.send(snapshot()));
+  }
+  function renderRoom(){
+    if (role === 'solo') return;
+    const fmt = l => l.length + (l.length ? ' (' + l.join(', ') + ')' : '');
+    $('room-tally').textContent = 'Faixa 1: ' + fmt(tally.a) + '  |  Faixa 2: ' + fmt(tally.b);
+    ['a', 'b'].forEach((s, i) => {
+      const b = $('btn-win-' + s), mine = myVote && myVote.key === curKey() && myVote.side === i;
+      b.textContent = mine ? 'Seu voto ✓' : 'Votar na faixa ' + (i + 1);
+      b.classList.toggle('is-selected', !!mine);
+    });
+    const tie = tally.a.length === tally.b.length && tally.a.length > 0;
+    if (!tie) $('room-tie-a').hidden = $('room-tie-b').hidden = true;
+  }
+  const oldDeck = renderDeck;
+  renderDeck = function(){ oldDeck(); renderPlayers(); broadcast(); renderRoom(); };
+
+  const decide = selectWinner;
+  selectWinner = function(side){
+    if (role === 'solo') return decide(side);
+    myVote = { key: curKey(), side };
+    if (role === 'host') { votes.set('host', { ...myVote, name: myName() }); broadcast(); }
+    else if (hostConn && hostConn.open) hostConn.send({ t: 'vote', key: myVote.key, side, name: myName() });
+    renderRoom();
+  };
+  function close(side){ votes.clear(); tally = { a: [], b: [] }; myVote = null; decide(side); }
+  $('room-close').onclick = () => {
+    count();
+    const d = tally.a.length - tally.b.length;
+    if (d) return close(d > 0 ? 0 : 1);
+    if (!tally.a.length) return showToast('Ninguém votou ainda.');
+    $('room-tie-a').hidden = $('room-tie-b').hidden = false;
+    showToast('Empate! O host desempata.');
+  };
+  $('room-tie-a').onclick = () => close(0);
+  $('room-tie-b').onclick = () => close(1);
+
+  function enter(r){
+    role = r; $('room-setup').hidden = true; document.body.classList.add('in-room', 'is-' + r);
+    if (r === 'guest') $('room-key-box').hidden = true;
+  }
+  $('room-host').onclick = () => {
+    if (!window.Peer) return status('Sem conexão com a biblioteca de sala. Verifique a internet.');
+    roomCode = Array.from({ length: 6 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random() * 31 | 0]).join('');
+    status('Criando sala...');
+    peer = new Peer('copamusical-' + roomCode);
+    peer.on('open', () => { enter('host'); $('room-host-tools').hidden = false; setViewMode('arena'); status('Sala ' + roomCode + ' aberta. Mande este código aos amigos. Conectados: 0'); renderAll(); });
+    const people = () => status('Sala ' + roomCode + '. Conectados: ' + conns.size);
+    peer.on('connection', c => {
+      c.on('open', () => { conns.add(c); people(); renderDeck(); });
+      c.on('data', m => {
+        if (!m || m.t !== 'vote' || m.key !== curKey() || (m.side !== 0 && m.side !== 1)) return;
+        votes.set(c.peer, { key: m.key, side: m.side, name: String(m.name).slice(0, 20) });
+        broadcast(); renderRoom();
+      });
+      c.on('close', () => { conns.delete(c); votes.delete(c.peer); people(); broadcast(); renderRoom(); });
+    });
+    peer.on('error', e => status('Erro na sala: ' + e.type));
+  };
+  $('room-join').onclick = () => {
+    const code = $('room-code').value.trim().toUpperCase();
+    if (!window.Peer || code.length !== 6) return status('Digite o código de 6 caracteres (e verifique a internet).');
+    status('Conectando...');
+    if (peer) peer.destroy();
+    peer = new Peer();
+    peer.on('open', () => {
+      hostConn = peer.connect('copamusical-' + code, { reliable: true });
+      hostConn.on('open', () => { enter('guest'); setViewMode('arena'); status('Conectado à sala ' + code + '.'); renderAll(); });
+      hostConn.on('data', m => {
+        if (!m || m.t !== 'state') return;
+        m.s.ytIds = Object.fromEntries(Object.entries(m.s.ytIds).filter(([, v]) => validId(v)));
+        Object.assign(state, m.s); tally = m.tally; renderAll();
+      });
+      hostConn.on('close', () => status('O host saiu. Recarregue a página para entrar de novo.'));
+    });
+    peer.on('error', e => status('Não consegui entrar (' + e.type + '). Confira o código.'));
+  };
+  document.querySelector('.sandbox-note')?.remove();
+  renderAll();
+})();
+</script>
+</body>
+</html>
