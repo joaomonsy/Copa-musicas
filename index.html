@@ -1021,6 +1021,7 @@
 <style>.side-col{display:grid;gap:var(--space-lg);min-width:0}.side-col .room-row{flex-direction:column}.side-col .room-row>*{width:100%}
 .room-row{display:flex;flex-wrap:wrap;gap:8px}.room-row[hidden],.btn[hidden]{display:none}
 .is-guest .hero-actions,.is-guest .view-tabs,.is-guest .round-tabs,.is-guest .queue-panel,.is-guest .arena-footer,.is-guest [id^=controls-] input,.is-guest [id^=controls-] .btn:not([id^=btn-win-]):not([id^=btn-yt-]),.is-guest [onclick^=stepDuel],.is-guest [onclick^=jumpTo]{display:none!important}</style>
+<style>[id^=btn-win-]{white-space:normal;height:auto}</style>
 </head>
 <body>
   <div class="page-grid">
@@ -1136,27 +1137,11 @@
             </div>
 
             <div id="controls-a">
-              <div class="yt-field-group">
-                <label class="field-label" for="yt-input-a">Link ou ID do YouTube (Faixa 1)</label>
-                <div class="yt-input-row">
-                  <input type="text" class="input-neon" id="yt-input-a" placeholder="Cole link do YouTube ou ID (11 caracteres)" oninput="handleYoutubeInput(0, this.value)">
-                  <button type="button" class="btn" onclick="clearYoutubeId(0)" title="Limpar ID">Limpar</button>
-                </div>
-                <div class="yt-status-line" id="yt-status-a">Nenhum vídeo vinculado</div>
-              </div>
-
               <div class="track-actions">
                 <button type="button" class="btn btn-cyan" id="btn-win-a" onclick="selectWinner(0)">
                   Escolher Faixa 1 como Vencedora
                 </button>
-                <div class="track-sub-actions">
-                  <button type="button" class="btn" id="btn-load-a" onclick="loadDeckSide(0)">
-                    Carregar no Player
-                  </button>
-                  <button type="button" class="btn btn-cyan" id="btn-yt-a" onclick="openTrackSearch(0)">
-                    Abrir Busca no YouTube
-                  </button>
-                </div>
+                
               </div>
             </div>
           </article>
@@ -1175,62 +1160,17 @@
             </div>
 
             <div id="controls-b">
-              <div class="yt-field-group">
-                <label class="field-label" for="yt-input-b">Link ou ID do YouTube (Faixa 2)</label>
-                <div class="yt-input-row">
-                  <input type="text" class="input-neon" id="yt-input-b" placeholder="Cole link do YouTube ou ID (11 caracteres)" oninput="handleYoutubeInput(1, this.value)">
-                  <button type="button" class="btn" onclick="clearYoutubeId(1)" title="Limpar ID">Limpar</button>
-                </div>
-                <div class="yt-status-line" id="yt-status-b">Nenhum vídeo vinculado</div>
-              </div>
-
               <div class="track-actions">
                 <button type="button" class="btn btn-pink" id="btn-win-b" onclick="selectWinner(1)">
                   Escolher Faixa 2 como Vencedora
                 </button>
-                <div class="track-sub-actions">
-                  <button type="button" class="btn" id="btn-load-b" onclick="loadDeckSide(1)">
-                    Carregar no Player
-                  </button>
-                  <button type="button" class="btn btn-pink" id="btn-yt-b" onclick="openTrackSearch(1)">
-                    Abrir Busca no YouTube
-                  </button>
-                </div>
+                
               </div>
             </div>
           </article>
         </div>
 
-        <!-- EMBEDDED PLAYER / MEDIA DECK -->
-        <div class="player-deck" aria-label="Player do YouTube Embutido">
-          <div class="deck-header">
-            <span class="kicker" style="margin:0;">PLAYER DO YOUTUBE EMBUTIDO &amp; DECK DE AUDIÇÃO</span>
-            <div class="deck-switch">
-              <button type="button" class="btn btn-cyan" id="deck-btn-0" onclick="loadDeckSide(0)">Ouvir Faixa 1</button>
-              <button type="button" class="btn btn-pink" id="deck-btn-1" onclick="loadDeckSide(1)">Ouvir Faixa 2</button>
-            </div>
-          </div>
-
-          <div class="deck-screen">
-            <div class="deck-stage-info">
-              <span class="hud-label" id="deck-side-label">FAIXA 1 SELECIONADA</span>
-              <h3 class="deck-track-name" id="deck-track-title">—</h3>
-              <span class="hud-caption" id="deck-track-artist">—</span>
-              <div class="equalizer" id="deck-equalizer" aria-hidden="true">
-                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
-              </div>
-              <div class="deck-yt-box">
-                <span class="badge badge-gold" id="deck-yt-badge">SEM VÍDEO VINCULADO</span>
-                <button type="button" class="btn btn-cyan" id="deck-copy-btn" onclick="copyDeckTarget()">
-                  Copiar Busca / Vídeo p/ YouTube
-                </button>
-              </div>
-            </div>
-
-            <div class="timer-box">
+        <div class="timer-box">
               <span class="hud-label">CRONÔMETRO DO DUELO (1 MIN)</span>
               <span class="timer-readout" id="timer-readout">01:00</span>
               <div class="timer-controls">
@@ -1238,12 +1178,6 @@
                 <button type="button" class="btn" onclick="resetTimer()">Zerar</button>
               </div>
             </div>
-          </div>
-
-          <p class="sandbox-note">
-            Nota do ambiente: este visualizador isolado bloqueia reprodução incorporada externa e abertura direta de novas abas para youtube.com. Cole o link ou ID do YouTube acima para salvar na faixa e clique em “Abrir Busca no YouTube” ou “Copiar Busca / Vídeo p/ YouTube” para copiar instantaneamente o termo de busca (ou link curto youtu.be) e abrir no navegador ou TV.
-          </p>
-        </div>
 
         <div class="arena-footer">
           <label class="checkbox-row">
@@ -2720,10 +2654,13 @@
   function renderRoom(){
     if (role === 'solo') return;
     const fmt = l => l.length + (l.length ? ' (' + l.join(', ') + ')' : '');
-    $('room-tally').textContent = 'Faixa 1: ' + fmt(tally.a) + '  |  Faixa 2: ' + fmt(tally.b);
+    const p = getMatchParticipants(state.activeRound, state.activeMatch);
+    const name = i => { const id = i ? p.bId : p.aId; return id ? SONG_MAP[id].title : 'A definir'; };
+    $('room-tally').textContent = name(0) + ': ' + fmt(tally.a) + '  |  ' + name(1) + ': ' + fmt(tally.b);
+    $('room-tie-a').textContent = 'Desempatar: ' + name(0); $('room-tie-b').textContent = 'Desempatar: ' + name(1);
     ['a', 'b'].forEach((s, i) => {
       const b = $('btn-win-' + s), mine = myVote && myVote.key === curKey() && myVote.side === i;
-      b.textContent = mine ? 'Seu voto ✓' : 'Votar na faixa ' + (i + 1);
+      b.textContent = mine ? 'Seu voto ✓ ' + name(i) : 'Votar em ' + name(i);
       b.classList.toggle('is-selected', !!mine);
     });
     const tie = tally.a.length === tally.b.length && tally.a.length > 0;
@@ -2731,7 +2668,9 @@
   }
   const oldDeck = renderDeck;
   renderDeck = function(){ oldDeck();
-    ['a', 'b'].forEach(x => { $('btn-yt-' + x).textContent = 'Abrir no YouTube'; }); broadcast(); renderRoom(); };
+    const p = getMatchParticipants(state.activeRound, state.activeMatch), won = state.winners[curKey()];
+    [['a', p.aId], ['b', p.bId]].forEach(([x, id]) => { $('btn-win-' + x).textContent = !id ? 'A definir' : (won === id ? 'Vencedora ✓ ' : 'Escolher ') + SONG_MAP[id].title; });
+ broadcast(); renderRoom(); };
 
   const decide = selectWinner;
   selectWinner = function(side){
