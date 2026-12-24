@@ -1022,7 +1022,7 @@
 .room-row{display:flex;flex-wrap:wrap;gap:8px}.room-row[hidden],.btn[hidden]{display:none}
 .is-guest .hero-actions,.is-guest .view-tabs,.is-guest .round-tabs,.is-guest .queue-panel,.is-guest .arena-footer,.is-guest [id^=controls-] input,.is-guest [id^=controls-] .btn:not([id^=btn-win-]):not([id^=btn-yt-]),.is-guest [onclick^=stepDuel],.is-guest [onclick^=jumpTo]{display:none!important}</style>
 <style>[id^=btn-win-]{white-space:normal;height:auto}</style>
-<style>.vote-pop{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;background:rgba(10,10,18,.9)}.vote-pop[hidden]{display:none}.vote-box{width:min(440px,100%);max-height:85vh;overflow:auto;text-align:center;background:var(--surface-container);border:var(--neon-border-gold);padding:24px;overflow-wrap:anywhere}.vote-win{font-size:var(--display-size);font-weight:800;color:var(--tertiary);margin:0}</style>
+<style>.vote-pop{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;pointer-events:none}.vote-pop[hidden]{display:none}.vote-box{width:min(560px,100%);max-height:90vh;overflow:hidden;text-align:center;font-size:1.25rem;font-weight:700;color:#fff;padding:24px;overflow-wrap:anywhere;background:radial-gradient(closest-side,rgba(10,10,18,.96) 75%,transparent);text-shadow:0 2px 8px #000}.vote-box p{margin:6px 0}.vote-win{font-size:var(--display-size);font-weight:800;color:var(--tertiary);margin:0}</style>
 </head>
 <body>
   <div class="page-grid">
@@ -2622,7 +2622,7 @@
       <input class="input-neon" id="room-code" placeholder="Código da sala" maxlength="6">
       <button class="btn btn-cyan" id="room-join">Entrar na sala</button>
     </div>
-    <p id="room-winner" role="status" style="color:var(--tertiary);font-weight:700;font-size:var(--subhead-size)"></p>
+    <p id="room-winner" role="status" style="white-space:pre-line;color:var(--tertiary);font-weight:700;font-size:var(--subhead-size)"></p>
     <p id="room-status" role="status">Jogando sozinho.</p>
     <p id="room-tally" style="white-space:pre-line"></p>
     <div class="room-row" id="room-host-tools" hidden>
@@ -2693,7 +2693,10 @@
   let timers = [];
   function close(side){
     const p = getMatchParticipants(state.activeRound, state.activeMatch), ids = [p.aId, p.bId], cast = [];
-    votes.forEach((v, id) => { if (v.key === curKey()) cast.push({ name: id === 'host' ? v.name : names.get(id) || v.name, song: SONG_MAP[ids[v.side]].title }); });
+    [['host', myName() + ' (host)'], ...[...conns].map(c => [c.peer, names.get(c.peer)])].forEach(([id, name]) => {
+      const v = votes.get(id), ok = v && v.key === curKey();
+      cast.push({ name: name || (ok ? v.name : 'Participante'), song: ok ? SONG_MAP[ids[v.side]].title : null });
+    });
     last = { id: ids[side], n: Date.now(), votes: cast };
     votes.clear(); tally = { a: [], b: [] }; myVote = null; decide(side); announce();
   }
@@ -2701,15 +2704,16 @@
     const song = SONG_MAP[last.id]; if (!song) return;
     const list = last.votes || [], box = make('div', 'vote-box');
     timers.forEach(clearTimeout); timers = [];
+    const line = v => v.song ? v.name + ' votou em ' + v.song : v.name + ' não votou';
     $('room-winner').textContent = '';
     box.append(make('h2', '', 'Votos'));
     pop.textContent = ''; pop.append(box); pop.hidden = false;
-    list.forEach((v, i) => timers.push(setTimeout(() => box.append(make('p', '', v.name + ' votou em ' + v.song)), i * 1200)));
+    list.forEach((v, i) => timers.push(setTimeout(() => box.append(make('p', '', line(v))), i * 1200)));
     const reveal = list.length * 1200 + 300;
     timers.push(setTimeout(() => {
-      box.textContent = '';
+      box.firstChild.textContent = 'Votos da rodada';
       box.append(make('h2', '', '🏆 Vencedora'), make('p', 'vote-win', song.title), make('p', '', song.artist));
-      $('room-winner').textContent = '🏆 Vencedora do último duelo: ' + song.title + ' (' + song.artist + ')';
+      $('room-winner').textContent = '🏆 Vencedora do último duelo: ' + song.title + ' (' + song.artist + ')\n' + list.map(line).join('\n');
     }, reveal));
     timers.push(setTimeout(() => { pop.hidden = true; }, reveal + 2000));
   }
