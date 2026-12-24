@@ -1022,6 +1022,7 @@
 .room-row{display:flex;flex-wrap:wrap;gap:8px}.room-row[hidden],.btn[hidden]{display:none}
 .is-guest .hero-actions,.is-guest .view-tabs,.is-guest .round-tabs,.is-guest .queue-panel,.is-guest .arena-footer,.is-guest [id^=controls-] input,.is-guest [id^=controls-] .btn:not([id^=btn-win-]):not([id^=btn-yt-]),.is-guest [onclick^=stepDuel],.is-guest [onclick^=jumpTo]{display:none!important}</style>
 <style>[id^=btn-win-]{white-space:normal;height:auto}</style>
+<style>.vote-pop{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:16px;background:rgba(10,10,18,.9)}.vote-pop[hidden]{display:none}.vote-box{width:min(440px,100%);max-height:85vh;overflow:auto;text-align:center;background:var(--surface-container);border:var(--neon-border-gold);padding:24px;overflow-wrap:anywhere}.vote-win{font-size:var(--display-size);font-weight:800;color:var(--tertiary);margin:0}</style>
 </head>
 <body>
   <div class="page-grid">
@@ -2687,11 +2688,30 @@
     else if (hostConn && hostConn.open) hostConn.send({ t: 'vote', key: myVote.key, side, name: myName() });
     renderRoom();
   };
-  function close(side){ votes.clear(); tally = { a: [], b: [] }; myVote = null; const p = getMatchParticipants(state.activeRound, state.activeMatch); last = { id: side ? p.bId : p.aId, n: Date.now() }; decide(side); announce(); }
+  const pop = make('div', 'vote-pop'); pop.hidden = true; pop.setAttribute('role', 'status');
+  document.body.append(pop);
+  let timers = [];
+  function close(side){
+    const p = getMatchParticipants(state.activeRound, state.activeMatch), ids = [p.aId, p.bId], cast = [];
+    votes.forEach((v, id) => { if (v.key === curKey()) cast.push({ name: id === 'host' ? v.name : names.get(id) || v.name, song: SONG_MAP[ids[v.side]].title }); });
+    last = { id: ids[side], n: Date.now(), votes: cast };
+    votes.clear(); tally = { a: [], b: [] }; myVote = null; decide(side); announce();
+  }
   function announce(){
     const song = SONG_MAP[last.id]; if (!song) return;
-    $('room-winner').textContent = '🏆 Vencedora do último duelo: ' + song.title + ' (' + song.artist + ')';
-    showToast('Vencedora: ' + song.title);
+    const list = last.votes || [], box = make('div', 'vote-box');
+    timers.forEach(clearTimeout); timers = [];
+    $('room-winner').textContent = '';
+    box.append(make('h2', '', 'Votos'));
+    pop.textContent = ''; pop.append(box); pop.hidden = false;
+    list.forEach((v, i) => timers.push(setTimeout(() => box.append(make('p', '', v.name + ' votou em ' + v.song)), i * 1200)));
+    const reveal = list.length * 1200 + 300;
+    timers.push(setTimeout(() => {
+      box.textContent = '';
+      box.append(make('h2', '', '🏆 Vencedora'), make('p', 'vote-win', song.title), make('p', '', song.artist));
+      $('room-winner').textContent = '🏆 Vencedora do último duelo: ' + song.title + ' (' + song.artist + ')';
+    }, reveal));
+    timers.push(setTimeout(() => { pop.hidden = true; }, reveal + 2000));
   }
   $('room-close').onclick = () => {
     count();
