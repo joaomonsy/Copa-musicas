@@ -2599,7 +2599,7 @@
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
   const validId = v => /^[A-Za-z0-9_-]{11}$/.test(v);
-  let peer = null, role = 'solo', hostConn = null, roomCode = '', myVote = null, tally = { a: [], b: [] }, roster = [];
+  let peer = null, role = 'solo', hostConn = null, roomCode = '', myVote = null, tally = { a: [], b: [] }, roster = [], last = null;
   const names = new Map();
   const conns = new Set(), votes = new Map();
   const curKey = () => matchKey(state.activeRound, state.activeMatch);
@@ -2621,6 +2621,7 @@
       <input class="input-neon" id="room-code" placeholder="Código da sala" maxlength="6">
       <button class="btn btn-cyan" id="room-join">Entrar na sala</button>
     </div>
+    <p id="room-winner" role="status" style="color:var(--tertiary);font-weight:700;font-size:var(--subhead-size)"></p>
     <p id="room-status" role="status">Jogando sozinho.</p>
     <p id="room-tally" style="white-space:pre-line"></p>
     <div class="room-row" id="room-host-tools" hidden>
@@ -2643,7 +2644,7 @@
   };
 
   /* Sincronização: o host manda o estado, os convidados mandam o voto */
-  const snapshot = () => ({ t: 'state', s: { order: state.order, winners: state.winners, ytIds: state.ytIds, activeRound: state.activeRound, activeMatch: state.activeMatch }, roster });
+  const snapshot = () => ({ t: 'state', s: { order: state.order, winners: state.winners, ytIds: state.ytIds, activeRound: state.activeRound, activeMatch: state.activeMatch }, roster, last });
   function count(){
     tally = { a: [], b: [] };
     votes.forEach(v => { if (v.key === curKey()) tally[v.side ? 'b' : 'a'].push(v.name); });
@@ -2686,7 +2687,12 @@
     else if (hostConn && hostConn.open) hostConn.send({ t: 'vote', key: myVote.key, side, name: myName() });
     renderRoom();
   };
-  function close(side){ votes.clear(); tally = { a: [], b: [] }; myVote = null; decide(side); }
+  function close(side){ votes.clear(); tally = { a: [], b: [] }; myVote = null; const p = getMatchParticipants(state.activeRound, state.activeMatch); last = { id: side ? p.bId : p.aId, n: Date.now() }; decide(side); announce(); }
+  function announce(){
+    const song = SONG_MAP[last.id]; if (!song) return;
+    $('room-winner').textContent = '🏆 Vencedora do último duelo: ' + song.title + ' (' + song.artist + ')';
+    showToast('Vencedora: ' + song.title);
+  }
   $('room-close').onclick = () => {
     count();
     const d = tally.a.length - tally.b.length;
@@ -2732,7 +2738,7 @@
       hostConn.on('data', m => {
         if (!m || m.t !== 'state') return;
         m.s.ytIds = Object.fromEntries(Object.entries(m.s.ytIds).filter(([, v]) => validId(v)));
-        Object.assign(state, m.s); roster = m.roster || []; renderAll();
+        Object.assign(state, m.s); roster = m.roster || []; const novo = m.last && (!last || last.n !== m.last.n); last = m.last; renderAll(); if (novo) announce();
       });
       hostConn.on('close', () => status('O host saiu. Recarregue a página para entrar de novo.'));
     });
