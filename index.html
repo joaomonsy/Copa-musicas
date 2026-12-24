@@ -2599,7 +2599,8 @@
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; };
   const validId = v => /^[A-Za-z0-9_-]{11}$/.test(v);
-  let peer = null, role = 'solo', hostConn = null, roomCode = '', myVote = null, tally = { a: [], b: [] }, total = 0, people = 1;
+  let peer = null, role = 'solo', hostConn = null, roomCode = '', myVote = null, tally = { a: [], b: [] }, roster = [];
+  const names = new Map();
   const conns = new Set(), votes = new Map();
   const curKey = () => matchKey(state.activeRound, state.activeMatch);
 
@@ -2621,7 +2622,7 @@
       <button class="btn btn-cyan" id="room-join">Entrar na sala</button>
     </div>
     <p id="room-status" role="status">Jogando sozinho.</p>
-    <p id="room-tally"></p>
+    <p id="room-tally" style="white-space:pre-line"></p>
     <div class="room-row" id="room-host-tools" hidden>
       <button class="btn btn-gold" id="room-close">Encerrar votação</button>
       <button class="btn" id="room-tie-a" hidden>Desempatar: faixa 1</button>
@@ -2642,21 +2643,26 @@
   };
 
   /* Sincronização: o host manda o estado, os convidados mandam o voto */
-  const snapshot = () => ({ t: 'state', s: { order: state.order, winners: state.winners, ytIds: state.ytIds, activeRound: state.activeRound, activeMatch: state.activeMatch }, total: tally.a.length + tally.b.length, people: conns.size + 1 });
+  const snapshot = () => ({ t: 'state', s: { order: state.order, winners: state.winners, ytIds: state.ytIds, activeRound: state.activeRound, activeMatch: state.activeMatch }, roster });
   function count(){
     tally = { a: [], b: [] };
     votes.forEach(v => { if (v.key === curKey()) tally[v.side ? 'b' : 'a'].push(v.name); });
   }
+  function buildRoster(){
+    const voted = id => votes.has(id) && votes.get(id).key === curKey();
+    roster = [{ name: myName() + ' (host)', voted: voted('host') }];
+    conns.forEach(c => roster.push({ name: names.get(c.peer) || 'Conectando...', voted: voted(c.peer) }));
+  }
   function broadcast(){
     if (role !== 'host') return;
-    count(); conns.forEach(c => c.open && c.send(snapshot()));
+    count(); buildRoster(); conns.forEach(c => c.open && c.send(snapshot()));
   }
   function renderRoom(){
     if (role === 'solo') return;
     const p = getMatchParticipants(state.activeRound, state.activeMatch);
     const name = i => { const id = i ? p.bId : p.aId; return id ? SONG_MAP[id].title : 'A definir'; };
-    if (role === 'host') { total = tally.a.length + tally.b.length; people = conns.size + 1; }
-    $('room-tally').textContent = 'Voto secreto. Já votaram: ' + total + ' de ' + people;
+    if (role === 'host') buildRoster();
+    $('room-tally').textContent = roster.map(r => r.name + (r.voted ? ': ✓ já votou' : ': aguardando')).join('\n');
     $('room-tie-a').textContent = 'Desempatar: ' + name(0); $('room-tie-b').textContent = 'Desempatar: ' + name(1);
     ['a', 'b'].forEach((s, i) => {
       const b = $('btn-win-' + s), mine = myVote && myVote.key === curKey() && myVote.side === i;
@@ -2705,6 +2711,7 @@
     peer.on('connection', c => {
       c.on('open', () => { conns.add(c); people(); renderDeck(); });
       c.on('data', m => {
+        if (m && m.t === 'hello') { names.set(c.peer, String(m.name).slice(0, 20)); broadcast(); return renderRoom(); }
         if (!m || m.t !== 'vote' || m.key !== curKey() || (m.side !== 0 && m.side !== 1)) return;
         votes.set(c.peer, { key: m.key, side: m.side, name: String(m.name).slice(0, 20) });
         broadcast(); renderRoom();
@@ -2721,11 +2728,11 @@
     peer = new Peer();
     peer.on('open', () => {
       hostConn = peer.connect('copamusical-' + code, { reliable: true });
-      hostConn.on('open', () => { enter('guest'); setViewMode('arena'); status('Conectado à sala ' + code + '.'); renderAll(); });
+      hostConn.on('open', () => { hostConn.send({ t: 'hello', name: myName() }); enter('guest'); setViewMode('arena'); status('Conectado à sala ' + code + '.'); renderAll(); });
       hostConn.on('data', m => {
         if (!m || m.t !== 'state') return;
         m.s.ytIds = Object.fromEntries(Object.entries(m.s.ytIds).filter(([, v]) => validId(v)));
-        Object.assign(state, m.s); total = m.total; people = m.people; renderAll();
+        Object.assign(state, m.s); roster = m.roster || []; renderAll();
       });
       hostConn.on('close', () => status('O host saiu. Recarregue a página para entrar de novo.'));
     });
